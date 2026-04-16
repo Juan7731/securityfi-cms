@@ -1,32 +1,29 @@
 ---
-title: Leasing ja palvelumallit kameravalvonnassa
+_schema: default
+title: here's test text for the real-time change
 metaTitle: Leasing ja palvelumallit kameravalvonnassa | opas
-metaDescription: Leasing ja palvelumallit muuttavat kameravalvonnan hankinnan kertaluonteisesta
+metaDescription: >-
+  Leasing ja palvelumallit muuttavat kameravalvonnan hankinnan kertaluonteisesta
   CAPEX-päätöksestä hallittavammaksi käyttömalliksi.
-h1: Leasing ja palvelumallit kameravalvonnassa
+h1: here's test text for the real-time change
 slug: kameravalvonta/leasing-ja-palvelumallit
-silo: "6"
+silo: 6
 jarjestys: 1
-aiVastaus: Leasing ja palvelumallit muuttavat kameravalvonnan hankinnan kertamaksusta
-  jatkuvaksi kustannukseksi, mutta ne eivät ratkaise samaa asiaa. Leasing on rahoitusmalli,
-  palvelumalli taas käyttö- ja ylläpitomalli. Paras vaihtoehto riippuu siitä, painottaako
-  organisaatio omistamista, kassavirtaa vai jatkuvaa käyttövarmuutta.
+aiVastaus: >-
+  Leasing ja palvelumallit muuttavat kameravalvonnan hankinnan kertamaksusta
+  jatkuvaksi kustannukseksi, mutta ne eivät ratkaise samaa asiaa. Leasing on
+  rahoitusmalli, palvelumalli taas käyttö- ja ylläpitomalli. Paras vaihtoehto
+  riippuu siitä, painottaako organisaatio omistamista, kassavirtaa vai jatkuvaa
+  käyttövarmuutta.
 ctaOtsikko: Vertaile hankinta- ja palvelumalleja
 ctaTeksti: Saat selkeän vertailun leasing-, palvelu- ja omistusmallien eroista.
 ctaPainike: Pyydä mallien vertailu
-
-julkaisupvm: "2026-03-30"
-paivitettyPvm: "2026-04-10"
 sisaisetLinkit:
-- kameravalvonta/hinta
-- kameravalvonta/hinta/faq
-- kameravalvonta/huolto-yllapito-ja-elinkaaripalvelu
+  - kameravalvonta/hinta
+  - kameravalvonta/hinta/faq
+  - kameravalvonta/huolto-yllapito-ja-elinkaaripalvelu
 faq: []
-miniSilo: leasing-ja-palvelumallit
-heroKuva: /images/screen-2026-2.jpg
-heroKuvaAlt: Leasing ja palvelumallit – SecurityFi
 ---
-
 Kaikki eivät halua tai tarvitse kameravalvontaa kertahankintana. Tästä syystä leasing ja erilaiset palvelumallit kiinnostavat etenkin silloin, kun halutaan ennakoitava kuukausikustannus, vaiheittainen käyttöönotto tai ympäristö, jossa järjestelmä halutaan pitää jatkuvasti ajan tasalla ilman suurta alkuinvestointia. Yritysrahoituksen yleisissä ratkaisuissa investointeja voidaan rahoittaa eri tavoin, ja yritysleasing on pankkien mukaan yleinen tapa rahoittaa kalustoa ja muita hankintoja.
 
 ## Leasing ei ole sama asia kuin palveluna ostaminen
