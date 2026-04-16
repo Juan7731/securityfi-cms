@@ -1,0 +1,9 @@
+# ──────────────────────────────────────────────
+# Sivustoasetukset — muokattavissa CloudCannonissa
+# ──────────────────────────────────────────────
+
+nimi: "SecurityFi"
+baseUrl: "https://securityfi.fi"
+ogKuva:
+  src: "/og-image.jpg"
+  alt: "SecurityFi – Kameravalvontaratkaisut yrityksille ja vaativiin kohteisiin"

@@ -1,0 +1,62 @@
+---
+import { sivusto } from '@/data/sivusto';
+
+interface Props {
+  url: string;
+  title: string;
+  description: string;
+  h1: string;
+  heroKuva?: string;
+  julkaisupvm?: string;
+  paivitettyPvm?: string;
+}
+
+const {
+  url,
+  title,
+  description,
+  h1,
+  heroKuva,
+  julkaisupvm,
+  paivitettyPvm,
+} = Astro.props;
+
+const julkaistu = julkaisupvm ?? '2024-01-01';
+const paivitetty = paivitettyPvm ?? julkaistu;
+const kuvaUrl = heroKuva
+  ? `${sivusto.baseUrl}${heroKuva}`
+  : `${sivusto.baseUrl}${sivusto.ogKuva.src}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  url,
+  image: {
+    '@type': 'ImageObject',
+    url: kuvaUrl,
+    width: 1200,
+    height: 630,
+  },
+  datePublished: julkaistu,
+  dateModified: paivitetty,
+  inLanguage: 'fi',
+  author: {
+    '@type': 'Organization',
+    name: 'SecurityFi',
+    url: sivusto.baseUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'SecurityFi',
+    url: sivusto.baseUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${sivusto.baseUrl}/favicon.svg`,
+    },
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

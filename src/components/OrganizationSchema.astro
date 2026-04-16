@@ -1,0 +1,39 @@
+---
+import { sivusto } from '@/data/sivusto';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${sivusto.baseUrl}/#organization`,
+  name: 'SecurityFi',
+  url: sivusto.baseUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${sivusto.baseUrl}/favicon.svg`,
+  },
+  image: `${sivusto.baseUrl}${sivusto.ogKuva.src}`,
+  description:
+    'SecurityFi tarjoaa kameravalvontaratkaisuja yrityksille, toimialoille ja vaativiin kohteisiin ympäri Suomen.',
+  areaServed: {
+    '@type': 'Country',
+    name: 'Finland',
+  },
+  serviceType: [
+    'Kameravalvonta',
+    'Turvajärjestelmät',
+    'Videovalvonta',
+    'IP-kamerat',
+    'Valvontajärjestelmät',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    availableLanguage: 'Finnish',
+    areaServed: 'FI',
+    url: `${sivusto.baseUrl}/ota-yhteytta/`,
+  },
+  sameAs: [],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

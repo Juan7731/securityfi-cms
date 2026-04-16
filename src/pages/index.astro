@@ -1,0 +1,354 @@
+---
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+import { sivusto } from '@/data/sivusto';
+import etusivu from '@/data/etusivu.yaml';
+
+const { hero, stats, ominaisuudet, ominaisuudetOtsikko, ominaisuudetKuvaus } = etusivu;
+const { toimialat, toimialatOtsikko, toimialatKuvaus, toimialatLinkki, toimialatKuva, toimialatFloating } = etusivu;
+const { teknologiaOtsikko, teknologiaKuvaus, teknologiaLinkki, teknologiaKuva, teknologiaFloating, teknologiaLista } = etusivu;
+const { gdprOtsikko, gdprKuvaus, gdprLinkki, gdprKuva, gdprLista } = etusivu;
+const { asiakaspalauteOtsikko, asiakaspalauteKuvaus, asiakaspalautteet } = etusivu;
+const { ctaEtusivu, metaTitle, metaDescription } = etusivu;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'Organization'],
+  name: 'SecurityFi',
+  url: 'https://securityfi.fi',
+  description: metaDescription,
+  address: { '@type': 'PostalAddress', addressRegion: 'Varsinais-Suomi', addressCountry: 'FI' },
+  areaServed: [
+    { '@type': 'City', name: 'Turku' },
+    { '@type': 'City', name: 'Helsinki' },
+    { '@type': 'City', name: 'Tampere' },
+    { '@type': 'AdministrativeArea', name: 'Varsinais-Suomi' },
+  ],
+  serviceType: 'Kameravalvontapalvelut',
+};
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://securityfi.fi/" />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fi_FI" />
+    <meta property="og:url" content="https://securityfi.fi/" />
+    <meta property="og:site_name" content="SecurityFi" />
+    <meta property="og:image" content={`${sivusto.baseUrl}${sivusto.ogKuva.src}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="bg-white text-gray-900 antialiased font-sans">
+
+    <header class="border-b border-gray-100 bg-white/95 sticky top-0 z-40 backdrop-blur-sm">
+      <Navigation />
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="relative overflow-hidden bg-white pt-16 pb-0">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,#ede9fe,transparent)]"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <div class="py-12 lg:py-20">
+              <span class="inline-flex items-center gap-2 text-xs font-semibold text-violet-700 bg-violet-50 border border-violet-200 px-3.5 py-1.5 rounded-full mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse"></span>
+                {hero.badge}
+              </span>
+              <h1 class="text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-6 animate-fade-up">
+                {hero.h1Rivi1}<br />
+                {hero.h1Rivi2} <span class="text-violet-600">{hero.h1Korostus}</span>
+              </h1>
+              <p class="text-lg text-slate-500 leading-relaxed mb-8 max-w-lg">
+                {hero.kuvaus}
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3 mb-10">
+                <a href={hero.ctaPrimary.href} class="inline-flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors shadow-lg shadow-violet-200 text-sm">
+                  {hero.ctaPrimary.teksti}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                  </svg>
+                </a>
+                <a href={hero.ctaSecondary.href} class="inline-flex items-center justify-center gap-2 border border-gray-200 hover:border-gray-300 text-slate-600 hover:text-slate-900 font-semibold px-7 py-3.5 rounded-xl transition-colors text-sm bg-white">
+                  {hero.ctaSecondary.teksti}
+                </a>
+              </div>
+              <div class="flex items-center gap-6 text-sm text-slate-400">
+                {hero.luottamus.map((teksti: string) => (
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    {teksti}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="relative lg:py-10 flex justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-violet-50 to-indigo-50 rounded-3xl -rotate-2 scale-95"></div>
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl shadow-violet-900/10 border border-gray-100">
+                <img
+                  src={hero.kuva.src}
+                  alt={hero.kuva.alt}
+                  width="620"
+                  height="440"
+                  class="w-full object-cover"
+                  loading="eager"
+                />
+              </div>
+              <div class="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg shadow-gray-200 px-4 py-3 flex items-center gap-3 border border-gray-100">
+                <div class="w-9 h-9 bg-violet-100 rounded-lg flex items-center justify-center text-lg">{hero.floatingBadge.ikoni}</div>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">{hero.floatingBadge.otsikko}</p>
+                  <p class="text-xs text-slate-400">{hero.floatingBadge.teksti}</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="border-y border-gray-100 bg-gray-50/50">
+        <div class="max-w-6xl mx-auto px-4 py-10">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {stats.map((s: { numero: string; kuvaus: string }) => (
+              <div>
+                <p class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-1">{s.numero}</p>
+                <p class="text-sm text-slate-500">{s.kuvaus}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- OMINAISUUDET -->
+      <section class="max-w-6xl mx-auto px-4 py-20">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">{ominaisuudetOtsikko}</h2>
+          <p class="text-slate-500 max-w-xl mx-auto">{ominaisuudetKuvaus}</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          {ominaisuudet.map((o: { ikoni: string; otsikko: string; teksti: string }) => (
+            <div class="bg-white border border-gray-100 rounded-2xl p-7 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-50 transition-all group">
+              <div class="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center text-2xl mb-5 group-hover:bg-violet-100 transition-colors">
+                {o.ikoni}
+              </div>
+              <h3 class="text-base font-bold text-slate-900 mb-2">{o.otsikko}</h3>
+              <p class="text-sm text-slate-500 leading-relaxed">{o.teksti}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- TOIMIALAT -->
+      <section class="bg-gray-50/60 py-20">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <span class="text-xs font-bold text-violet-600 uppercase tracking-widest mb-4 block">Toimialat</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight mb-5">
+                {toimialatOtsikko}
+              </h2>
+              <p class="text-slate-500 leading-relaxed mb-8">
+                {toimialatKuvaus}
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                {toimialat.map((t: { label: string; href: string }) => (
+                  <a href={t.href} class="inline-block text-sm font-medium text-slate-600 bg-white border border-gray-200 hover:border-violet-300 hover:text-violet-700 hover:bg-violet-50 px-4 py-2 rounded-lg transition-all">
+                    {t.label}
+                  </a>
+                ))}
+              </div>
+              <a href={toimialatLinkki.href} class="inline-flex items-center gap-2 text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors">
+                {toimialatLinkki.teksti}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div class="relative">
+              <div class="rounded-2xl overflow-hidden shadow-xl shadow-gray-200 border border-gray-100">
+                <img
+                  src={toimialatKuva.src}
+                  alt={toimialatKuva.alt}
+                  width="600"
+                  height="420"
+                  class="w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div class="absolute -bottom-5 -right-5 bg-white rounded-xl shadow-lg border border-gray-100 px-5 py-4">
+                <p class="text-xs text-slate-400 mb-1">{toimialatFloating.teksti}</p>
+                <p class="text-2xl font-extrabold text-slate-900">{toimialatFloating.numero}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEKNOLOGIA -->
+      <section class="py-20">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative order-2 lg:order-1">
+              <div class="rounded-2xl overflow-hidden shadow-xl shadow-gray-200 border border-gray-100">
+                <img
+                  src={teknologiaKuva.src}
+                  alt={teknologiaKuva.alt}
+                  width="600"
+                  height="420"
+                  class="w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div class="absolute -top-5 -left-5 bg-white rounded-xl shadow-lg border border-gray-100 px-5 py-4">
+                <p class="text-xs text-slate-400 mb-1">{teknologiaFloating.teksti1}</p>
+                <p class="text-lg font-extrabold text-slate-900">{teknologiaFloating.numero}</p>
+                <p class="text-xs text-slate-400">{teknologiaFloating.teksti2}</p>
+              </div>
+            </div>
+            <div class="order-1 lg:order-2">
+              <span class="text-xs font-bold text-violet-600 uppercase tracking-widest mb-4 block">Teknologia</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight mb-5">
+                {teknologiaOtsikko}
+              </h2>
+              <p class="text-slate-500 leading-relaxed mb-8">
+                {teknologiaKuvaus}
+              </p>
+              <ul class="space-y-3 mb-8">
+                {teknologiaLista.map((kohta: string) => (
+                  <li class="flex items-start gap-3 text-sm text-slate-600">
+                    <svg class="w-5 h-5 text-violet-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    {kohta}
+                  </li>
+                ))}
+              </ul>
+              <a href={teknologiaLinkki.href} class="inline-flex items-center gap-2 text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors">
+                {teknologiaLinkki.teksti}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GDPR -->
+      <section class="bg-gray-50/60 py-20">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <span class="text-xs font-bold text-violet-600 uppercase tracking-widest mb-4 block">Tietosuoja & laki</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight mb-5">
+                {gdprOtsikko}
+              </h2>
+              <p class="text-slate-500 leading-relaxed mb-8">
+                {gdprKuvaus}
+              </p>
+              <ul class="space-y-3 mb-8">
+                {gdprLista.map((kohta: string) => (
+                  <li class="flex items-start gap-3 text-sm text-slate-600">
+                    <svg class="w-5 h-5 text-violet-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    {kohta}
+                  </li>
+                ))}
+              </ul>
+              <a href={gdprLinkki.href} class="inline-flex items-center gap-2 text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors">
+                {gdprLinkki.teksti}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div class="relative">
+              <div class="rounded-2xl overflow-hidden shadow-xl shadow-gray-200 border border-gray-100">
+                <img
+                  src={gdprKuva.src}
+                  alt={gdprKuva.alt}
+                  width="600"
+                  height="420"
+                  class="w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASIAKASPALAUTTEET -->
+      <section class="py-20 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">{asiakaspalauteOtsikko}</h2>
+          <p class="text-slate-500">{asiakaspalauteKuvaus}</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          {asiakaspalautteet.map((a: { teksti: string; nimi: string; titteli: string }) => (
+            <div class="bg-white border border-gray-100 rounded-2xl p-7 hover:shadow-lg hover:shadow-gray-100 transition-all">
+              <div class="flex gap-0.5 mb-4">
+                {[1,2,3,4,5].map(() => (
+                  <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                ))}
+              </div>
+              <blockquote class="text-slate-700 text-sm leading-relaxed mb-5">&ldquo;{a.teksti}&rdquo;</blockquote>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 font-bold text-sm shrink-0">
+                  {a.nimi.charAt(0)}
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">{a.nimi}</p>
+                  <p class="text-xs text-slate-400">{a.titteli}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="max-w-6xl mx-auto px-4 pb-20">
+        <div class="relative overflow-hidden bg-slate-900 rounded-2xl px-8 py-16 text-center">
+          <div class="absolute inset-0 opacity-[0.04]" style="background-image:radial-gradient(circle at 1px 1px, white 1px, transparent 0);background-size:24px 24px;"></div>
+          <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-48 bg-violet-500 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
+          <div class="relative">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-tight">
+              {ctaEtusivu.otsikko}
+            </h2>
+            <p class="text-slate-400 mb-8 max-w-lg mx-auto leading-relaxed">
+              {ctaEtusivu.teksti}
+            </p>
+            <a href={ctaEtusivu.href} class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-violet-50 font-semibold px-8 py-4 rounded-xl transition-colors shadow-sm text-sm">
+              {ctaEtusivu.painike}
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,187 @@
+---
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+import { sivusto } from '@/data/sivusto';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'Organization'],
+  '@id': `${sivusto.baseUrl}/#organization`,
+  name: 'SecurityFi',
+  url: sivusto.baseUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${sivusto.baseUrl}/favicon.svg`,
+  },
+  image: `${sivusto.baseUrl}${sivusto.ogKuva.src}`,
+  description:
+    'SecurityFi suunnittelee ja toteuttaa kameravalvontaratkaisut yrityksille, toimialoille ja vaativiin kohteisiin koko Suomessa. Erikoisalana teollisuus-, logistiikka- ja kriittisen infrastruktuurin kohteet.',
+  foundingDate: '2020',
+  areaServed: [
+    { '@type': 'City', name: 'Turku' },
+    { '@type': 'City', name: 'Helsinki' },
+    { '@type': 'City', name: 'Tampere' },
+    { '@type': 'AdministrativeArea', name: 'Varsinais-Suomi' },
+    { '@type': 'Country', name: 'Finland' },
+  ],
+  serviceType: [
+    'Kameravalvonta',
+    'IP-kamerat',
+    'Videoanalytiikka',
+    'AI-kameravalvonta',
+    'VSaaS',
+    'Valvontajärjestelmät',
+    'GDPR-yhteensopivat turvajärjestelmät',
+  ],
+  knowsAbout: [
+    'Kameravalvonta',
+    'Turvajärjestelmät',
+    'AI-analytiikka',
+    'GDPR ja tietosuoja',
+    'Teollisuuden turvallisuus',
+    'Logistiikan valvonta',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    availableLanguage: 'Finnish',
+    areaServed: 'FI',
+    url: `${sivusto.baseUrl}/ota-yhteytta/`,
+  },
+};
+
+const metaTitle = 'Tietoja SecurityFi:stä – kameravalvonnan asiantuntija';
+const metaDescription =
+  'SecurityFi on suomalainen kameravalvontapalveluiden asiantuntija. Suunnittelemme ja toteutamme valvontaratkaisut yrityksille, toimialoille ja vaativiin kohteisiin koko Suomessa.';
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={`${sivusto.baseUrl}/tietoja/`} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fi_FI" />
+    <meta property="og:url" content={`${sivusto.baseUrl}/tietoja/`} />
+    <meta property="og:site_name" content="SecurityFi" />
+    <meta property="og:image" content={`${sivusto.baseUrl}${sivusto.ogKuva.src}`} />
+    <meta property="og:image:alt" content={sivusto.ogKuva.alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={`${sivusto.baseUrl}${sivusto.ogKuva.src}`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="bg-white text-gray-900 antialiased font-sans">
+    <header class="border-b border-gray-100 bg-white sticky top-0 z-40 backdrop-blur-sm bg-white/95">
+      <Navigation />
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Sivupolku" class="text-sm text-gray-500 mb-6">
+        <ol class="flex items-center gap-1">
+          <li><a href="/" class="hover:text-violet-600 transition-colors">Etusivu</a></li>
+          <li><span class="text-gray-300 mx-1">/</span></li>
+          <li><span class="text-gray-700 font-medium" aria-current="page">Tietoja</span></li>
+        </ol>
+      </nav>
+
+      <!-- Hero-kuva -->
+      <div class="mb-8 rounded-2xl overflow-hidden">
+        <img
+          src="/images/kameravalvonta-yritys.jpg"
+          alt="SecurityFi – kameravalvonnan asiantuntija"
+          class="w-full h-56 md:h-72 object-cover"
+          loading="eager"
+          width="768"
+          height="288"
+        />
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-8 text-slate-900 leading-tight tracking-tight">
+        Tietoja SecurityFi:stä
+      </h1>
+
+      <!-- AI-vastausblokki -->
+      <div class="bg-violet-50 border-l-4 border-violet-500 px-6 py-5 mb-10 rounded-r-xl" aria-label="Tiivistelmä">
+        <p class="text-sm font-semibold text-violet-700 uppercase tracking-wide mb-2">Tiivistelmä</p>
+        <p class="text-slate-700 leading-relaxed">
+          SecurityFi on suomalainen kameravalvontaratkaisuihin erikoistunut yritys. Suunnittelemme, toteutamme ja ylläpidämme valvontajärjestelmiä yrityksille, toimialoille ja vaativiin kohteisiin. Palvelemme koko Suomessa — erityisesti Turussa, Helsingissä ja Tampereella.
+        </p>
+      </div>
+
+      <article class="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-a:text-violet-600 prose-a:no-underline hover:prose-a:underline">
+
+        <h2>Keitä olemme</h2>
+        <p>
+          SecurityFi on suomalainen turvajärjestelmien asiantuntija, joka on erikoistunut kameravalvontaratkaisuihin. Autamme yrityksiä, julkisia organisaatioita ja vaativien ympäristöjen toimijoita rakentamaan toimivia, GDPR-yhteensopivia ja kustannustehokkaita valvontajärjestelmiä.
+        </p>
+        <p>
+          Toteutamme projekteja pienistä myymäläkameroista teollisuuslaitosten laajamittaisiin valvontajärjestelmiin. Meille tärkeintä on, että ratkaisu palvelee juuri asiakkaan tarpeita — ei ylimitoitettuna, ei alimitoitettuna.
+        </p>
+
+        <h2>Erikoisosaamisemme</h2>
+        <ul>
+          <li><strong>Toimialakohtaiset ratkaisut</strong> — apteekit, ravintolat, oppilaitokset, hoivakodit, teollisuus, logistiikka</li>
+          <li><strong>Vaativat ympäristöt</strong> — kriittinen infrastruktuuri, satamat, ulkotilat, lämpökamerat</li>
+          <li><strong>AI-analytiikka ja pilvipalvelut</strong> — VSaaS, videoanalytiikka, etäkäyttö</li>
+          <li><strong>GDPR ja tietosuoja</strong> — rekisteri-ilmoitukset, informointikyltit, DPIA</li>
+          <li><strong>Elinkaaripalvelu</strong> — kartoitus, asennus, huolto, ylläpito</li>
+        </ul>
+
+        <h2>Palvelualueemme</h2>
+        <p>
+          Palvelemme koko Suomea. Pääpalvelualueemme ovat:
+        </p>
+        <ul>
+          <li><a href="/kameravalvonta/turku/">Turku ja Varsinais-Suomi</a></li>
+          <li><a href="/kameravalvonta/helsinki/">Helsinki ja pääkaupunkiseutu</a></li>
+          <li><a href="/kameravalvonta/tampere/">Tampere ja Pirkanmaa</a></li>
+        </ul>
+        <p>
+          Laajempien kohteiden osalta toteutamme projekteja myös muualla Suomessa.
+        </p>
+
+        <h2>Työskentelytapamme</h2>
+        <p>
+          Aloitamme aina <a href="/kameravalvonta/kartoitus-ja-kuntotarkastus/">maksuttomalla kartoituksella</a>, jossa käymme läpi kohteen erityispiirteet, vaatimukset ja budjetti. Suunnittelemme ratkaisun kohteen mukaan — emme myy vakiomalleja.
+        </p>
+        <p>
+          Kaikki toteutuksemme noudattavat EU:n tietosuoja-asetusta (GDPR) ja Suomen lainsäädäntöä. Autamme myös <a href="/kameravalvonta/gdpr/">tietosuoja-asioissa</a>: rekisteri-ilmoitukset, DPIA ja valvottavien informointi.
+        </p>
+
+      </article>
+
+      <!-- CTA -->
+      <div class="mt-12 bg-gradient-to-r from-violet-700 to-indigo-700 text-white rounded-2xl py-10 px-8 text-center">
+        <h2 class="text-xl md:text-2xl font-bold mb-3">Pyydä maksuton kartoitus</h2>
+        <p class="text-violet-100 mb-6 max-w-md mx-auto leading-relaxed">
+          Kerro kohteestasi ja tarpeistasi — palaamme sinulle nopeasti.
+        </p>
+        <a
+          href="/ota-yhteytta/"
+          class="inline-block bg-white text-violet-700 hover:bg-violet-50 font-semibold py-3 px-8 rounded-lg transition-colors shadow-lg"
+        >
+          Ota yhteyttä
+        </a>
+      </div>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>

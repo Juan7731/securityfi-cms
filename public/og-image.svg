@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Tausta -->
+  <rect width="1200" height="630" fill="#0f172a"/>
+
+  <!-- Hienovarainen ruudukko taustalla -->
+  <defs>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="glowBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Sininen hehku vasemmalla -->
+  <ellipse cx="80" cy="315" rx="340" ry="340" fill="#3b82f6" fill-opacity="0.07"/>
+
+  <!-- Vasen reunaviiva, sininen -->
+  <rect x="0" y="0" width="5" height="630" fill="#3b82f6"/>
+
+  <!-- Kamera-ikoni (oikealla) -->
+  <!-- Kameran runko -->
+  <rect x="760" y="185" width="340" height="240" rx="28" fill="none" stroke="#1e40af" stroke-width="3" opacity="0.6"/>
+  <rect x="760" y="185" width="340" height="240" rx="28" fill="#1e3a5f" fill-opacity="0.4"/>
+  <!-- Linssi - ulompi rengas -->
+  <circle cx="930" cy="305" r="88" fill="none" stroke="#3b82f6" stroke-width="2.5" opacity="0.7"/>
+  <!-- Linssi - keskikenttä -->
+  <circle cx="930" cy="305" r="66" fill="#0f172a" fill-opacity="0.8"/>
+  <circle cx="930" cy="305" r="66" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.9"/>
+  <!-- Linssi - sisin -->
+  <circle cx="930" cy="305" r="44" fill="#1e3a8a" fill-opacity="0.6"/>
+  <circle cx="930" cy="305" r="44" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+  <!-- Linssin heijastus -->
+  <circle cx="916" cy="291" r="10" fill="white" fill-opacity="0.12"/>
+  <!-- Kameran etupaneelin yksityiskohdat -->
+  <rect x="775" y="196" width="28" height="18" rx="5" fill="#1e40af" fill-opacity="0.8"/>
+  <circle cx="1070" cy="200" r="8" fill="#1e40af" fill-opacity="0.8"/>
+  <circle cx="1070" cy="200" r="4" fill="#3b82f6" fill-opacity="0.6"/>
+  <!-- Kameran jalka/kiinnitys -->
+  <rect x="900" y="425" width="60" height="18" rx="4" fill="#1e3a5f" fill-opacity="0.7"/>
+  <rect x="880" y="440" width="100" height="10" rx="3" fill="#1e40af" fill-opacity="0.5"/>
+  <!-- AI-skannausviivat -->
+  <line x1="842" y1="237" x2="1018" y2="237" stroke="#3b82f6" stroke-width="1" opacity="0.25"/>
+  <line x1="842" y1="257" x2="1018" y2="257" stroke="#3b82f6" stroke-width="1" opacity="0.15"/>
+  <line x1="842" y1="353" x2="1018" y2="353" stroke="#3b82f6" stroke-width="1" opacity="0.15"/>
+  <line x1="842" y1="373" x2="1018" y2="373" stroke="#3b82f6" stroke-width="1" opacity="0.25"/>
+
+  <!-- Pääotsikko: SecurityFi -->
+  <text x="88" y="270" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-3" fill="white">SecurityFi</text>
+
+  <!-- Sininen viiva otsikon alla -->
+  <rect x="88" y="288" width="148" height="5" rx="2.5" fill="#3b82f6"/>
+
+  <!-- Alaotsikko -->
+  <text x="88" y="358" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#94a3b8" letter-spacing="0">Kameravalvontaratkaisut yrityksille</text>
+  <text x="88" y="404" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="400" fill="#94a3b8" letter-spacing="0">ja vaativiin kohteisiin</text>
+
+  <!-- Tagit / pilleri-merkit -->
+  <rect x="88" y="450" width="110" height="38" rx="19" fill="#1e3a5f" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="143" y="474" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#60a5fa" text-anchor="middle">AI-analytiikka</text>
+
+  <rect x="214" y="450" width="64" height="38" rx="19" fill="#1e3a5f" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="246" y="474" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#60a5fa" text-anchor="middle">GDPR</text>
+
+  <rect x="294" y="450" width="100" height="38" rx="19" fill="#1e3a5f" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="344" y="474" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#60a5fa" text-anchor="middle">Pilvipalvelut</text>
+
+  <!-- Domain URL -->
+  <text x="88" y="555" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#475569" letter-spacing="0.5">securityfi.fi</text>
+
+  <!-- Alatason viiva -->
+  <rect x="0" y="620" width="1200" height="10" fill="#1e293b"/>
+  <rect x="0" y="620" width="320" height="10" fill="#2563eb" fill-opacity="0.5"/>
+</svg>

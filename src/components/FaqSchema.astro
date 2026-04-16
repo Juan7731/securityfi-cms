@@ -1,0 +1,24 @@
+---
+interface Props {
+  faq: Array<{ kysymys: string; vastaus: string }>;
+}
+
+const { faq } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.kysymys,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.vastaus,
+    },
+  })),
+};
+---
+
+{faq.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}

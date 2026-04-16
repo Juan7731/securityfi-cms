@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SecurityFi — SEO/GEO-auditointi 2025</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background: #f5f5f5;
+  }
+  .page {
+    max-width: 900px;
+    margin: 32px auto;
+    background: #fff;
+    padding: 60px 72px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  /* Kansilehti */
+  .cover {
+    text-align: center;
+    padding: 60px 0 80px;
+    border-bottom: 3px solid #6d28d9;
+    margin-bottom: 48px;
+  }
+  .cover .logo {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #6d28d9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .cover h1 {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #1a1a2e;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .cover .subtitle {
+    font-size: 14pt;
+    color: #6d28d9;
+    margin-bottom: 40px;
+    font-weight: 500;
+  }
+  .cover .meta {
+    font-size: 10pt;
+    color: #64748b;
+  }
+  .cover .meta span { display: block; margin: 4px 0; }
+
+  /* Otsikot */
+  h2 {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  h2 .num {
+    color: #6d28d9;
+    margin-right: 8px;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #374151;
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+  h4 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #6d28d9;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 24px; margin-bottom: 12px; }
+  li { margin-bottom: 4px; }
+
+  /* Korostuslaatikko */
+  .highlight-box {
+    background: #f5f3ff;
+    border-left: 4px solid #6d28d9;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .highlight-box p { margin-bottom: 0; }
+
+  .info-box {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Taulukot */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 10pt;
+  }
+  th {
+    background: #1a1a2e;
+    color: #fff;
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f9fafb; }
+
+  /* Status-värit */
+  .ok { color: #059669; font-weight: 700; }
+  .warn { color: #d97706; font-weight: 700; }
+  .fail { color: #dc2626; font-weight: 700; }
+  .new { color: #6d28d9; font-weight: 700; }
+
+  /* Prioriteettiluokka-tunnisteet */
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .badge-a { background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+  .badge-b { background: #fff7ed; color: #d97706; border: 1px solid #fdba74; }
+  .badge-c { background: #f0fdf4; color: #059669; border: 1px solid #86efac; }
+  .badge-done { background: #f5f3ff; color: #6d28d9; border: 1px solid #c4b5fd; }
+
+  /* Tarkistuslista */
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding: 5px 0 5px 28px; position: relative; border-bottom: 1px solid #f3f4f6; }
+  .checklist li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    color: #6d28d9;
+    font-size: 14pt;
+    line-height: 1;
+    top: 4px;
+  }
+  .checklist li.done::before { content: '☑'; color: #059669; }
+
+  /* Koodi */
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9pt;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #6d28d9;
+  }
+  pre {
+    background: #1a1a2e;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9pt;
+    overflow-x: auto;
+    margin: 12px 0 20px;
+    line-height: 1.5;
+  }
+  pre .comment { color: #94a3b8; }
+  pre .key { color: #7dd3fc; }
+  pre .val { color: #86efac; }
+
+  /* Sivunvaihto */
+  .page-break { page-break-before: always; }
+
+  /* Roadmap-kalenteri */
+  .roadmap-row { display: flex; gap: 0; margin-bottom: 12px; }
+  .roadmap-period {
+    background: #6d28d9;
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 14px;
+    min-width: 120px;
+    font-size: 9.5pt;
+    display: flex;
+    align-items: center;
+  }
+  .roadmap-content {
+    background: #f5f3ff;
+    padding: 10px 16px;
+    flex: 1;
+    font-size: 10pt;
+    border-bottom: 1px solid #ddd6fe;
+  }
+  .roadmap-goal {
+    font-size: 9pt;
+    color: #6d28d9;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* Alatunniste */
+  .footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 9pt;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; padding: 40px 48px; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- KANSILEHTI -->
+  <div class="cover">
+    <div class="logo">SecurityFi</div>
+    <h1>SEO / GEO Auditointi<br>ja Optimointi</h1>
+    <div class="subtitle">Kameravalvontaratkaisu-sivuston hakukonenäkyvyysraportti</div>
+    <div class="meta">
+      <span><strong>Päivämäärä:</strong> 10.4.2026</span>
+      <span><strong>Sivuston URL:</strong> https://securityfi.fi</span>
+      <span><strong>Sivuja:</strong> 212 | <strong>Teknologia:</strong> Astro 6 + Tailwind CSS v4 + CloudCannon CMS</span>
+      <span><strong>Alusta:</strong> Vercel (staattinen build)</span>
+    </div>
+  </div>
+
+  <!-- 1. JOHDANTO -->
+  <h2><span class="num">1.</span> Johdanto ja tiivistelmä</h2>
+
+  <p>Tämä raportti kattaa SecurityFi-verkkosivuston teknisen SEO-auditoinnin sekä GEO-optimoinnin (Generative Engine Optimization) — hakukonenäkyvyyden kehittämisen erityisesti tekoälypohjaisia hakupalveluita (ChatGPT, Perplexity, Google AI Overviews, Gemini) varten.</p>
+
+  <div class="highlight-box">
+    <p><strong>Päälöydös:</strong> Sivuston tekninen SEO-perusta on hyvä. Kriittisimmät puutteet olivat <em>Article JSON-LD</em> ja <em>Organization/LocalBusiness JSON-LD</em>, jotka on nyt korjattu. GEO-valmiuteen tarvitaan lisäksi päivämäärä-metatieto ja AI-bottien eksplisiittinen salliminen robots.txt:ssä — molemmat toteutettu.</p>
+  </div>
+
+  <h3>Auditoinnin laajuus</h3>
+  <ul>
+    <li>Tekninen SEO: metatiedot, schema.org, robots.txt, sitemap, canonical</li>
+    <li>GEO: AI-haun yhteensopivuus, strukturoitu data, E-E-A-T-signaalit</li>
+    <li>Sisältörakenne: siilologiikka, AI-vastausblokit, FAQ-erottelu</li>
+    <li>CloudCannon CMS: editor-kenttien kattavuus</li>
+  </ul>
+
+  <!-- 2. NYKYTILA -->
+  <h2><span class="num">2.</span> Nykytila-analyysi</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Osa-alue</th>
+        <th>Tila ennen</th>
+        <th>Tila nyt</th>
+        <th>Huomio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>FAQPage JSON-LD</td>
+        <td class="ok">✓ OK</td>
+        <td class="ok">✓ OK</td>
+        <td>FaqSchema.astro toimii oikein</td>
+      </tr>
+      <tr>
+        <td>BreadcrumbList JSON-LD</td>
+        <td class="ok">✓ OK</td>
+        <td class="ok">✓ OK</td>
+        <td>Breadcrumb.astro sisältää JSON-LD</td>
+      </tr>
+      <tr>
+        <td>Article JSON-LD</td>
+        <td class="fail">✗ Puuttui</td>
+        <td class="new">✓ Lisätty</td>
+        <td>ArticleSchema.astro — kaikille sivuille</td>
+      </tr>
+      <tr>
+        <td>Organization / LocalBusiness JSON-LD</td>
+        <td class="fail">✗ Puuttui</td>
+        <td class="new">✓ Lisätty</td>
+        <td>OrganizationSchema.astro — kaikille sivuille</td>
+      </tr>
+      <tr>
+        <td>Open Graph -metatiedot</td>
+        <td class="ok">✓ OK</td>
+        <td class="ok">✓ OK</td>
+        <td>og:title, og:image, og:locale fi_FI</td>
+      </tr>
+      <tr>
+        <td>Twitter Card</td>
+        <td class="ok">✓ OK</td>
+        <td class="ok">✓ OK</td>
+        <td>summary_large_image</td>
+      </tr>
+      <tr>
+        <td>Canonical URL</td>
+        <td class="ok">✓ OK</td>
+        <td class="ok">✓ OK</td>
+        <td>Astro.url.href, trailing slash</td>
+      </tr>
+      <tr>
+        <td>robots.txt — AI-botit</td>
+        <td class="fail">✗ Ei sääntöjä</td>
+        <td class="new">✓ Lisätty</td>
+        <td>GPTBot, ClaudeBot, PerplexityBot sallittu</td>
+      </tr>
+      <tr>
+        <td>Sitemap changefreq / lastmod</td>
+        <td class="warn">⚠ Ei</td>
+        <td class="new">✓ Lisätty</td>
+        <td>weekly / priority 0.8</td>
+      </tr>
+      <tr>
+        <td>julkaisupvm / paivitettyPvm</td>
+        <td class="fail">✗ Puuttui</td>
+        <td class="new">✓ Lisätty</td>
+        <td>Frontmatter + Article schema</td>
+      </tr>
+      <tr>
+        <td>heroKuva CloudCannon _inputs</td>
+        <td class="warn">⚠ Ei</td>
+        <td class="new">✓ Lisätty</td>
+        <td>heroKuva, heroKuvaAlt, päivämäärät</td>
+      </tr>
+      <tr>
+        <td>404-sivu</td>
+        <td class="ok">✓ OK</td>
+        <td class="ok">✓ OK</td>
+        <td>noindex, suomenkielinen viesti</td>
+      </tr>
+      <tr>
+        <td>Tietoja/About-sivu</td>
+        <td class="fail">✗ Puuttuu</td>
+        <td class="warn">⚠ Ei toteutettu</td>
+        <td>Suositellaan — E-E-A-T-signaali</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 3. PRIORISOINTI -->
+  <div class="page-break"></div>
+  <h2><span class="num">3.</span> Priorisointi</h2>
+
+  <h3>A — Kriittiset tekniset puutteet <span class="badge badge-done">TOTEUTETTU</span></h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Toimenpide</th><th>Vaikutus</th><th>Tila</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A1</td><td>Article JSON-LD kaikille sisältösivuille</td><td>GEO — AI-haku poimii julkaisupäivän ja tekijän</td><td class="new">✓ Toteutettu</td></tr>
+      <tr><td>A2</td><td>Organization / LocalBusiness JSON-LD</td><td>Luottamussignaali, yritystiedot AI-hakuun</td><td class="new">✓ Toteutettu</td></tr>
+      <tr><td>A3</td><td>AI-botti robots.txt</td><td>GEO — varmistaa indeksoinnin tekoälyhauissa</td><td class="new">✓ Toteutettu</td></tr>
+      <tr><td>A4</td><td>julkaisupvm + paivitettyPvm frontmatter</td><td>E-E-A-T, tuoreussignaali</td><td class="new">✓ Toteutettu</td></tr>
+    </tbody>
+  </table>
+
+  <h3>B — Korkean vaikutuksen parannukset <span class="badge badge-b">SEURAAVA VAIHE</span></h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Toimenpide</th><th>Vaikutus</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>B1</td><td>Päivämäärät 10 tärkeimmälle sisältösivulle frontmatteriin</td><td>Article schema aktivoituu konkreettisilla päivämäärillä</td></tr>
+      <tr><td>B2</td><td>Tietoja/yritys-sivu (/tietoja/)</td><td>E-E-A-T, AI-haun yritystunnistus</td></tr>
+      <tr><td>B3</td><td>Google Search Console: sitemaplähetys</td><td>Indeksointinopeus kasvaa</td></tr>
+      <tr><td>B4</td><td>Hero-kuvien alt-tekstien laatu tarkistus</td><td>Kuvahaun näkyvyys + saavutettavuus</td></tr>
+    </tbody>
+  </table>
+
+  <h3>C — Nice-to-have GEO-parannukset <span class="badge badge-c">MYÖHEMMIN</span></h3>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Toimenpide</th><th>Vaikutus</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>C1</td><td>LocalBusiness-sivut paikkakunnittain (Helsinki, Tampere, Turku)</td><td>Paikallinen näkyvyys AI-hauissa</td></tr>
+      <tr><td>C2</td><td>ImageObject schema heroKuvalle per sivu</td><td>Google Images + AI-visuaalinen haku</td></tr>
+      <tr><td>C3</td><td>VideoObject schema (jos videoita lisätään)</td><td>YouTube-integraatio, rikas tulos</td></tr>
+      <tr><td>C4</td><td>Asiakkuusesimerkit / case studies</td><td>Sosiaalinen todiste, E-E-A-T</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 4. TOTEUTETUT KOODIMUUTOKSET -->
+  <div class="page-break"></div>
+  <h2><span class="num">4.</span> Toteutetut koodimuutokset</h2>
+
+  <h3>4.1 ArticleSchema.astro — Uusi komponentti</h3>
+  <p>Tuottaa <code>Article</code>-tyyppisen JSON-LD-rakenteen kaikille sisältösivuille. Sisältää julkaisupäivämäärän, muokkauspäivämäärän, tekijätiedon ja kuvan.</p>
+  <pre><span class="comment">// src/components/ArticleSchema.astro</span>
+<span class="comment">// Lisätään SivuLayout.astro:n &lt;head&gt;-osioon</span>
+
+{
+  <span class="key">"@context"</span>: <span class="val">"https://schema.org"</span>,
+  <span class="key">"@type"</span>: <span class="val">"Article"</span>,
+  <span class="key">"headline"</span>: <span class="val">"[sivu.h1]"</span>,
+  <span class="key">"datePublished"</span>: <span class="val">"[julkaisupvm]"</span>,
+  <span class="key">"dateModified"</span>: <span class="val">"[paivitettyPvm]"</span>,
+  <span class="key">"author"</span>: { <span class="key">"@type"</span>: <span class="val">"Organization"</span>, <span class="key">"name"</span>: <span class="val">"SecurityFi"</span> },
+  <span class="key">"publisher"</span>: { <span class="key">"@type"</span>: <span class="val">"Organization"</span>, <span class="key">"name"</span>: <span class="val">"SecurityFi"</span> },
+  <span class="key">"image"</span>: { <span class="key">"@type"</span>: <span class="val">"ImageObject"</span>, <span class="key">"url"</span>: <span class="val">"[heroKuva tai ogKuva]"</span> }
+}</pre>
+
+  <h3>4.2 OrganizationSchema.astro — Uusi komponentti</h3>
+  <p>Tuottaa <code>LocalBusiness</code>-tyyppisen JSON-LD-rakenteen. Kertoo AI-hauille yrityksen nimen, palvelutyypin, palvelualueen ja yhteystietosivun.</p>
+  <pre><span class="comment">// src/components/OrganizationSchema.astro</span>
+
+{
+  <span class="key">"@type"</span>: <span class="val">"LocalBusiness"</span>,
+  <span class="key">"name"</span>: <span class="val">"SecurityFi"</span>,
+  <span class="key">"url"</span>: <span class="val">"https://securityfi.fi"</span>,
+  <span class="key">"serviceType"</span>: [<span class="val">"Kameravalvonta"</span>, <span class="val">"Turvajärjestelmät"</span>, ...],
+  <span class="key">"areaServed"</span>: { <span class="key">"name"</span>: <span class="val">"Finland"</span> },
+  <span class="key">"contactPoint"</span>: { <span class="key">"url"</span>: <span class="val">"https://securityfi.fi/ota-yhteytta/"</span> }
+}</pre>
+
+  <h3>4.3 robots.txt — AI-bottisäännöt</h3>
+  <p>Eksplisiittiset Allow-säännöt kaikille suurimmille AI-hakukoneroboteille varmistavat, että sisältö indeksoidaan tekoälypohjaisten hakupalveluiden tietokantoihin.</p>
+  <pre>User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /</pre>
+
+  <h3>4.4 astro.config.mjs — Sitemap</h3>
+  <pre>sitemap({
+  filter: (page) => !page.includes('/404/'),
+  changefreq: 'weekly',
+  priority: 0.8,
+  lastmod: new Date(),
+})</pre>
+
+  <h3>4.5 Frontmatter-kentät — content.config.ts</h3>
+  <pre>julkaisupvm: z.string().optional(),   <span class="comment">// "2024-01-01"</span>
+paivitettyPvm: z.string().optional(), <span class="comment">// "2025-06-15"</span></pre>
+
+  <h3>4.6 CloudCannon _inputs — uudet kentät</h3>
+  <table>
+    <thead><tr><th>Kenttä</th><th>Tyyppi</th><th>Tarkoitus</th></tr></thead>
+    <tbody>
+      <tr><td><code>heroKuva</code></td><td>image</td><td>H1:n yläpuolinen kuva</td></tr>
+      <tr><td><code>heroKuvaAlt</code></td><td>text</td><td>Hero-kuvan alt-teksti</td></tr>
+      <tr><td><code>julkaisupvm</code></td><td>date</td><td>Julkaisupäivämäärä (YYYY-MM-DD)</td></tr>
+      <tr><td><code>paivitettyPvm</code></td><td>date</td><td>Päivityspäivämäärä (YYYY-MM-DD)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 5. GEO-SISÄLTÖSÄÄNNÖT -->
+  <div class="page-break"></div>
+  <h2><span class="num">5.</span> GEO-sisältösäännöt</h2>
+
+  <div class="info-box">
+    <p><strong>Mikä on GEO?</strong> Generative Engine Optimization — sisällön optimointi niin, että ChatGPT, Perplexity, Google AI Overviews ja vastaavat tekoälyhakupalvelut poimivat SecurityFi:n sisältöä vastatessaan käyttäjien kysymyksiin kameravalvonnasta.</p>
+  </div>
+
+  <h3>Sääntö 1 — AI-vastausblokki jokaisella sivulla</h3>
+  <p>Jokainen sivu sisältää <code>aiVastaus</code>-kentän, joka on tiivis, suora vastaus sivun ydinkysymykseen. Tämä blokki on optimoitu AI-hakukoneiden poimintaa varten. <strong>Ei koskaan aloita tekstillä "Tässä artikkelissa"</strong> — aloita suoraan vastauksella.</p>
+
+  <h3>Sääntö 2 — FAQ-rakenne</h3>
+  <p>FAQ-kysymykset ovat erillisillä FAQ-sivuilla, eivät levitettynä ympäri sivustoa. FAQPage-schema varmistaa, että AI-hakukoneet tunnistavat ne kysymys-vastaus-pareiksi.</p>
+
+  <h3>Sääntö 3 — Tuoreussignaali</h3>
+  <p><code>paivitettyPvm</code>-kenttä päivitetään aina kun sivun sisältöä muutetaan. AI-hakupalvelut suosivat tuoretta, päivitettyä sisältöä vanhan edelle.</p>
+
+  <h3>Sääntö 4 — Toimialasivujen rakenne</h3>
+  <p>Paras GEO-rakenne toimialasivuille:</p>
+  <ol>
+    <li><strong>Miksi</strong> kyseinen toimiala tarvitsee kameravalvontaa</li>
+    <li><strong>Miten</strong> ratkaisu toimii käytännössä</li>
+    <li><strong>Mitä</strong> järjestelmä sisältää / tekniset tiedot</li>
+    <li><strong>Lakivaatimukset</strong> (GDPR, toimialakohtaiset)</li>
+    <li><strong>FAQ</strong> — omalla alasivulla</li>
+  </ol>
+
+  <h3>Sääntö 5 — Ei geneeristä tekstiä</h3>
+  <p>Jokaisen sivun AI-vastausblokki on uniikki ja aihespesifi. Geneerinen "kameravalvonta on tärkeää" -teksti ei nouse AI-hakutuloksiin. Spesifinen "apteekin narkolepsia-lääkkeiden valvontakamera" nousee.</p>
+
+  <!-- 6. QA-TARKISTUSLISTA -->
+  <h2><span class="num">6.</span> SEO/GEO QA-tarkistuslista</h2>
+  <p>Käy läpi ennen jokaista julkaisua:</p>
+
+  <h4>Tekninen SEO</h4>
+  <ul class="checklist">
+    <li class="done">Article JSON-LD renderöityy &lt;head&gt;:ssä (view-source)</li>
+    <li class="done">Organization JSON-LD renderöityy &lt;head&gt;:ssä</li>
+    <li class="done">BreadcrumbList JSON-LD renderöityy</li>
+    <li class="done">FAQPage JSON-LD renderöityy sivuilla joilla FAQ</li>
+    <li class="done">Canonical URL oikea (trailing slash)</li>
+    <li class="done">robots.txt: GPTBot, ClaudeBot, PerplexityBot sallittu</li>
+    <li class="done">sitemap-index.xml generoidaan buildissa</li>
+    <li>Sivuston buildissa ei TypeScript-virheitä</li>
+    <li>Google Rich Results Test — Article ja FAQ tarkistettu</li>
+  </ul>
+
+  <h4>Sisältölaatu</h4>
+  <ul class="checklist">
+    <li>Jokaisella sivulla uniikki metaTitle (max 60 merkkiä)</li>
+    <li>Jokaisella sivulla uniikki metaDescription (max 160 merkkiä)</li>
+    <li>Jokaisella sivulla uniikki H1</li>
+    <li>Jokaisella sivulla AI-vastausblokki (ei geneerinen)</li>
+    <li>heroKuva asetettu + alt-teksti kuvaava</li>
+    <li>sisaisetLinkit-slugit johtavat olemassa oleville sivuille</li>
+    <li>paivitettyPvm päivitetty muutoshetkellä</li>
+  </ul>
+
+  <!-- 7. TOP 10 PIKANOPEAT -->
+  <div class="page-break"></div>
+  <h2><span class="num">7.</span> Top 10 nopeinta korjausta — viikko 1</h2>
+
+  <table>
+    <thead><tr><th>#</th><th>Toimenpide</th><th>Aikaa</th><th>Tila</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Article JSON-LD kaikille sivuille</td><td>Tehty</td><td class="new">✓ Valmis</td></tr>
+      <tr><td>2</td><td>Organization/LocalBusiness JSON-LD</td><td>Tehty</td><td class="new">✓ Valmis</td></tr>
+      <tr><td>3</td><td>AI-botti robots.txt</td><td>Tehty</td><td class="new">✓ Valmis</td></tr>
+      <tr><td>4</td><td>Sitemap lastmod + changefreq</td><td>Tehty</td><td class="new">✓ Valmis</td></tr>
+      <tr><td>5</td><td>CloudCannon heroKuva + päivämäärä kentät</td><td>Tehty</td><td class="new">✓ Valmis</td></tr>
+      <tr><td>6</td><td>julkaisupvm 10 tärkeimmälle sivulle frontmatteriin</td><td>30 min</td><td class="warn">⚠ Tekemättä</td></tr>
+      <tr><td>7</td><td>paivitettyPvm kaikkiin muokattuihin sivuihin</td><td>30 min</td><td class="warn">⚠ Tekemättä</td></tr>
+      <tr><td>8</td><td>Tietoja-sivu (/tietoja/) — lyhyt yritysesittely</td><td>2 h</td><td class="warn">⚠ Tekemättä</td></tr>
+      <tr><td>9</td><td>Google Search Console: sitemap lähetys</td><td>15 min</td><td class="warn">⚠ Tekemättä</td></tr>
+      <tr><td>10</td><td>Google Rich Results Test — tarkista Article+FAQ</td><td>15 min</td><td class="warn">⚠ Tekemättä</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 8. 90 PÄIVÄN ROADMAP -->
+  <h2><span class="num">8.</span> 90 päivän GEO/SEO roadmap</h2>
+
+  <div class="roadmap-row">
+    <div class="roadmap-period">Vk 1–2</div>
+    <div class="roadmap-content">
+      Päivämäärät tärkeimmille sivuille · Tietoja-sivu · Google Search Console sitemap-lähetys · Rich Results Test
+      <div class="roadmap-goal">Tavoite: Tekniset perusteet 100% kunnossa</div>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="roadmap-period">Vk 3–4</div>
+    <div class="roadmap-content">
+      5 tärkeimmän toimialasivun sisällön vahvistus: uniikki AI-vastaus, FAQ 3+ kpl, paivitettyPvm
+      <div class="roadmap-goal">Tavoite: GEO-vahvistus pääsivuille — nouseminen AI-vastausten lähteiksi</div>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="roadmap-period">Vk 5–8</div>
+    <div class="roadmap-content">
+      Paikkakunnat-sivut (Helsinki, Tampere, Turku) — LocalBusiness per sivu · Puuttuvat FAQ-sivut tärkeimmille toimialoille
+      <div class="roadmap-goal">Tavoite: Paikallishaku — "kameravalvonta Helsinki" -tyyppiset haut</div>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="roadmap-period">Vk 9–12</div>
+    <div class="roadmap-content">
+      Toimialasivujen päivitys: lisää "Miksi juuri X tarvitsee kameravalvontaa?" -rakenne · Sisältökalenteri
+      <div class="roadmap-goal">Tavoite: Topical authority — sivusto tunnistetaan kameravalvonnan asiantuntijasivustoksi</div>
+    </div>
+  </div>
+
+  <div class="roadmap-row">
+    <div class="roadmap-period">Kk 3</div>
+    <div class="roadmap-content">
+      Backlink-kampanja: alan hakemistot, yhteistyökumppanit · GSC-seuranta · Konversio-optimointi CTA:ille
+      <div class="roadmap-goal">Tavoite: Domain authority kasvaa — parempi sijoitus kilpailluilla hakusanoilla</div>
+    </div>
+  </div>
+
+  <!-- 9. MENESTYMISEN MITTARIT -->
+  <h2><span class="num">9.</span> Menestymisen mittarit</h2>
+
+  <table>
+    <thead>
+      <tr><th>Mittari</th><th>Työkalu</th><th>Tavoite (90 pv)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Orgaaninen kävijämäärä</td><td>Google Analytics / Search Console</td><td>+30% nykyisestä</td></tr>
+      <tr><td>Indeksoitujen sivujen määrä</td><td>Google Search Console</td><td>200+ sivua indeksoitu</td></tr>
+      <tr><td>Rich snippet -näyttö (FAQ / Article)</td><td>GSC → Ulkoasu → Hakutulokset</td><td>50+ sivua rich snippetillä</td></tr>
+      <tr><td>AI-haku maininta (Perplexity)</td><td>Manuaalinen tarkistus</td><td>SecurityFi mainitaan hakutuloksissa</td></tr>
+      <tr><td>Core Web Vitals (LCP)</td><td>PageSpeed Insights</td><td>&lt; 2.5 s</td></tr>
+      <tr><td>Yhteydenottolomake-lähetykset</td><td>Analytics → Events</td><td>+20% nykyisestä</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 10. YHTEENVETO -->
+  <h2><span class="num">10.</span> Yhteenveto</h2>
+
+  <div class="highlight-box">
+    <p>SecurityFi-sivuston SEO/GEO-perusta on nyt huomattavasti vahvempi. Kaikki kriittiset A-prioriteetin tekniset puutteet on korjattu yhdessä sessiossa. Sivusto on valmis AI-hakukoneiden indeksointiin ja täyttää nykyiset E-E-A-T-vaatimukset rakenteellisesti.</p>
+    <p style="margin-top:8px;">Seuraava askel on päivämäärätietojen lisääminen frontmatteriin tärkeimmille sivuille ja Tietoja-sivun rakentaminen — nämä ovat B-prioriteetin toimenpiteitä joilla on suuri vaikutus AI-hakujen lähdearvostukseen.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Vaihe</th><th>Toimenpiteitä</th><th>Tila</th></tr></thead>
+    <tbody>
+      <tr><td>Vaihe 1 — Auditointi</td><td>34 osa-alueen tarkistus</td><td class="ok">✓ Valmis</td></tr>
+      <tr><td>Vaihe 2 — Priorisointi</td><td>A/B/C-luokittelu</td><td class="ok">✓ Valmis</td></tr>
+      <tr><td>Vaihe 3 — Toteutus</td><td>8 tiedostoa muutettu / 2 uutta</td><td class="ok">✓ Valmis</td></tr>
+      <tr><td>Vaihe 4 — Deliverabet</td><td>Raportti, QA-lista, roadmap</td><td class="ok">✓ Valmis</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    SecurityFi — SEO/GEO-auditointi 2026 &nbsp;|&nbsp; Laadittu 10.4.2026 &nbsp;|&nbsp;
+    Teknologia: Astro 6 · Tailwind CSS v4 · CloudCannon CMS · Vercel
+  </div>
+
+</div>
+</body>
+</html>

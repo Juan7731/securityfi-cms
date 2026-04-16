@@ -1,0 +1,94 @@
+# ──────────────────────────────────────────────
+# Navigaatio — muokattavissa CloudCannonissa
+# ──────────────────────────────────────────────
+
+menuItems:
+  - label: "Toimialat"
+    href: "/kameravalvonta/"
+    children:
+      - label: "Yrityksille"
+        href: "/kameravalvonta/yritykselle/"
+      - label: "Pienyrityksille"
+        href: "/kameravalvonta/pienyrityksille/"
+      - label: "Myymälät"
+        href: "/kameravalvonta/myymalan-kameravalvonta/"
+      - label: "Apteekit"
+        href: "/kameravalvonta/apteekkeihin/"
+      - label: "Ravintolat"
+        href: "/kameravalvonta/ravintoloihin/"
+      - label: "Oppilaitokset"
+        href: "/kameravalvonta/oppilaitoksiin-ja-kouluihin/"
+      - label: "Maatilat"
+        href: "/kameravalvonta/maatiloille-ja-maatalouteen/"
+      - label: "Hoivakodit"
+        href: "/kameravalvonta/hoivakodeille/"
+      - label: "Palveluasuminen"
+        href: "/kameravalvonta/palveluasumiseen/"
+
+  - label: "Vaativat kohteet"
+    href: "/kameravalvonta/vaativat-ymparistot/"
+    children:
+      - label: "Teollisuus"
+        href: "/kameravalvonta/teollisuuteen/"
+      - label: "Logistiikka"
+        href: "/kameravalvonta/logistiikkaan-ja-varastoihin/"
+      - label: "Kriittinen infra"
+        href: "/kameravalvonta/kriittiseen-infrastruktuuriin/"
+      - label: "Satamat"
+        href: "/kameravalvonta/satamiin/"
+      - label: "Ulkotilat"
+        href: "/kameravalvonta/aluevalvontaan-ja-ulkotiloihin/"
+      - label: "Palotorjunta"
+        href: "/kameravalvonta/palotorjunta-lampokameroilla/"
+      - label: "Kiertotalous"
+        href: "/kameravalvonta/kiertotalouden-yleiskohteet/"
+      - label: "Kierrätyspisteet"
+        href: "/kameravalvonta/kierratyspisteet-ja-lajitteluasemat/"
+      - label: "Kylmäasemat"
+        href: "/kameravalvonta/kylmaasemat-ja-itsepalvelupisteet/"
+      - label: "Itsepalvelumyymälät"
+        href: "/kameravalvonta/itsepalvelymyymalat-24-7/"
+
+  - label: "Teknologia"
+    href: "/kameravalvonta/teknologia/"
+    children:
+      - label: "AI-kameravalvonta"
+        href: "/kameravalvonta/ai-kameravalvonta/"
+      - label: "VSaaS / pilvi"
+        href: "/kameravalvonta/vsaas-kameravalvonta-palveluna/"
+      - label: "Videoanalytiikka"
+        href: "/kameravalvonta/videoanalytiikka/"
+      - label: "Lämpökamerat"
+        href: "/kameravalvonta/lampokamerat/"
+      - label: "Tallennus"
+        href: "/kameravalvonta/tallennus-ja-sailytysratkaisut/"
+
+  - label: "GDPR ja laki"
+    href: "/kameravalvonta/gdpr/"
+    children:
+      - label: "Työpaikalla"
+        href: "/kameravalvonta/tyopaikalla/"
+      - label: "Laki Suomessa"
+        href: "/kameravalvonta/laki-suomessa/"
+      - label: "DPIA"
+        href: "/kameravalvonta/dpia-ja-riskienarviointi/"
+      - label: "Informointi"
+        href: "/kameravalvonta/informointi-ja-kyltit/"
+
+  - label: "Hinta"
+    href: "/kameravalvonta/hinta/"
+    children:
+      - label: "Leasing"
+        href: "/kameravalvonta/leasing-ja-palvelumallit/"
+      - label: "Huolto"
+        href: "/kameravalvonta/huolto-yllapito-ja-elinkaaripalvelu/"
+      - label: "Kartoitus"
+        href: "/kameravalvonta/kartoitus-ja-kuntotarkastus/"
+
+  - label: "Tietoja"
+    href: "/tietoja/"
+    children: []
+
+  - label: "Ota yhteyttä"
+    href: "/ota-yhteytta/"
+    children: []

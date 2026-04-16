@@ -1,0 +1,23 @@
+---
+interface Props { linkit: string[]; otsikko?: string; }
+const { linkit = [], otsikko = 'Lue myös' } = Astro.props ?? {};
+---
+
+{linkit.length > 0 && (
+  <nav class="my-10" aria-label="Aiheeseen liittyvät sivut">
+    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">{otsikko}</p>
+    <div class="flex flex-wrap gap-2">
+      {linkit.map((linkki) => (
+        <a
+          href={`/${linkki}/`}
+          class="inline-flex items-center gap-1.5 text-sm text-slate-600 bg-slate-50 hover:bg-violet-50 hover:text-violet-700 border border-slate-200 hover:border-violet-200 px-3.5 py-2 rounded-lg transition-all duration-150"
+        >
+          <svg class="w-3.5 h-3.5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+          {linkki.split('/').pop()?.replace(/-/g, ' ')}
+        </a>
+      ))}
+    </div>
+  </nav>
+)}

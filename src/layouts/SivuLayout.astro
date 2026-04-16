@@ -1,0 +1,273 @@
+---
+import AiVastaus from '@/components/AiVastaus.astro';
+import ArticleSchema from '@/components/ArticleSchema.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import Cta from '@/components/Cta.astro';
+import FaqSchema from '@/components/FaqSchema.astro';
+import OrganizationSchema from '@/components/OrganizationSchema.astro';
+import SisaisetLinkit from '@/components/SisaisetLinkit.astro';
+import Testimonials from '@/components/Testimonials.astro';
+import TuoteKuvat from '@/components/TuoteKuvat.astro';
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+import '@/styles/global.css';
+import { sivusto, type Kuva } from '@/data/sivusto';
+
+interface Props {
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  slug: string;
+  silo?: number;
+  aiVastaus: string;
+  aiVastausOtsikko?: string;
+  ctaOtsikko: string;
+  ctaTeksti: string;
+  ctaPainike: string;
+  ctaHref?: string;
+  faqOtsikko?: string;
+  ogKuva?: Kuva;
+  sisaisetLinkit: string[];
+  heroKuva?: string;
+  heroKuvaAlt?: string;
+  julkaisupvm?: string;
+  paivitettyPvm?: string;
+  faq: Array<{ kysymys: string; vastaus: string }>;
+}
+
+const {
+  metaTitle,
+  metaDescription,
+  h1,
+  slug,
+  silo = 1,
+  heroKuva,
+  heroKuvaAlt,
+  julkaisupvm,
+  paivitettyPvm,
+  aiVastaus,
+  aiVastausOtsikko = 'Tiivistelmä',
+  ctaOtsikko,
+  ctaTeksti,
+  ctaPainike,
+  ctaHref = '/ota-yhteytta/',
+  faqOtsikko = 'Usein kysytyt kysymykset',
+  ogKuva = sivusto.ogKuva,
+  sisaisetLinkit,
+  faq,
+} = Astro.props;
+
+
+const tuoteKuvat = [
+  { src: '/images/dome-kamerat.png', alt: 'Dome-kamerat' },
+  { src: '/images/lampokamera.png', alt: 'Lämpökamera' },
+  { src: '/images/viuhka-1.png', alt: 'Viuhkakamera' },
+  { src: '/images/auto-ihmistunnistus.png', alt: 'AI-tunnistus' },
+];
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={Astro.url.href} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fi_FI" />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:site_name" content="SecurityFi" />
+    <meta property="og:image" content={`${sivusto.baseUrl}${ogKuva.src}`} />
+    <meta property="og:image:alt" content={ogKuva.alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={`${sivusto.baseUrl}${ogKuva.src}`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <FaqSchema faq={faq} />
+    <OrganizationSchema />
+    <ArticleSchema
+      url={Astro.url.href}
+      title={metaTitle}
+      description={metaDescription}
+      h1={h1}
+      heroKuva={heroKuva}
+      julkaisupvm={julkaisupvm}
+      paivitettyPvm={paivitettyPvm}
+    />
+  </head>
+  <body class="bg-white text-gray-900 antialiased font-sans">
+
+    <!-- NAVIGAATIO -->
+    <header class="border-b border-gray-100 bg-white/95 sticky top-0 z-40 backdrop-blur-sm">
+      <Navigation />
+    </header>
+
+    <!-- HERO-KUVA (jos on) -->
+    {heroKuva ? (
+      <div class="relative w-full h-52 md:h-72 overflow-hidden bg-slate-900">
+        <img
+          src={heroKuva}
+          alt={heroKuvaAlt || h1}
+          class="absolute inset-0 w-full h-full object-cover opacity-60"
+          loading="eager"
+          width="1440"
+          height="288"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 max-w-5xl mx-auto px-4 pb-6">
+          <Breadcrumb slug={slug} h1={h1} light={true} />
+        </div>
+      </div>
+    ) : (
+      <div class="bg-gray-50/60 border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 pt-6 pb-4">
+          <Breadcrumb slug={slug} h1={h1} />
+        </div>
+      </div>
+    )}
+
+    <!-- PÄÄSISÄLTÖ -->
+    <main class="max-w-5xl mx-auto px-4 py-10">
+
+      <!-- Kaksipalstalinen layout: sisältö + sivupalkki -->
+      <div class="lg:grid lg:grid-cols-[1fr_280px] lg:gap-12 items-start">
+
+        <!-- VASEN: pääsisältö -->
+        <div class="min-w-0">
+
+          <!-- H1 -->
+          <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight mb-6 animate-fade-up">
+            {h1}
+          </h1>
+
+          <!-- AI-tiivistelmä -->
+          <AiVastaus vastaus={aiVastaus} otsikko={aiVastausOtsikko} />
+
+          <!-- Artikkelisisältö -->
+          <article class="prose prose-slate max-w-none
+            prose-headings:font-bold prose-headings:text-slate-900 prose-headings:tracking-tight
+            prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+            prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-3
+            prose-p:text-slate-600 prose-p:leading-relaxed
+            prose-a:text-violet-600 prose-a:no-underline hover:prose-a:underline
+            prose-strong:text-slate-800
+            prose-ul:text-slate-600 prose-ol:text-slate-600
+            prose-li:my-1
+            prose-img:rounded-xl prose-img:shadow-sm">
+            <slot />
+          </article>
+
+          <!-- Testimonials -->
+          <Testimonials />
+
+          <!-- FAQ -->
+          {faq.length > 0 && (
+            <section class="mt-12 not-prose">
+              <h2 class="text-2xl font-bold mb-5 text-slate-900">{faqOtsikko}</h2>
+              <div class="space-y-2">
+                {faq.map((item) => (
+                  <details class="group border border-gray-100 rounded-xl bg-white overflow-hidden shadow-sm">
+                    <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer select-none text-slate-800 font-semibold text-[0.9375rem] hover:bg-slate-50 transition-colors">
+                      {item.kysymys}
+                      <span class="faq-icon shrink-0 w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-open:bg-violet-100 group-open:text-violet-600 transition-colors">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                        </svg>
+                      </span>
+                    </summary>
+                    <div class="px-5 pb-5 pt-2 text-slate-600 leading-relaxed text-sm border-t border-gray-50">
+                      {item.vastaus}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <!-- Sisäiset linkit -->
+          <SisaisetLinkit linkit={sisaisetLinkit} />
+
+          <!-- CTA -->
+          <Cta otsikko={ctaOtsikko} teksti={ctaTeksti} painike={ctaPainike} href={ctaHref} />
+        </div>
+
+        <!-- OIKEA: sivupalkki (vain desktop) -->
+        <aside class="hidden lg:block">
+          <div class="sticky top-24 space-y-4">
+
+            <!-- CTA-kortti -->
+            <div class="bg-slate-900 rounded-2xl p-6 text-white relative overflow-hidden">
+              <div class="absolute -top-8 -right-8 w-32 h-32 bg-violet-500 rounded-full blur-2xl opacity-20"></div>
+              <div class="relative">
+                <p class="text-xs font-bold text-violet-300 uppercase tracking-widest mb-3">Aloita tästä</p>
+                <h3 class="text-lg font-bold mb-2 leading-snug">{ctaOtsikko}</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-5">{ctaTeksti}</p>
+                <a
+                  href={ctaHref}
+                  class="flex items-center justify-center gap-2 bg-white text-slate-900 hover:bg-violet-50 font-semibold px-4 py-2.5 rounded-lg transition-colors text-sm w-full"
+                >
+                  {ctaPainike}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Luottamus-indikaattorit -->
+            <div class="border border-gray-100 rounded-2xl p-5 bg-white">
+              <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Miksi SecurityFi</p>
+              <ul class="space-y-3">
+                {[
+                  { ikoni: '✓', teksti: 'Ei sitovaa sopimusta' },
+                  { ikoni: '✓', teksti: 'GDPR-yhteensopiva' },
+                  { ikoni: '✓', teksti: 'Maksuton kartoitus' },
+                  { ikoni: '✓', teksti: '24/7 tekninen tuki' },
+                ].map((k) => (
+                  <li class="flex items-center gap-2.5 text-sm text-slate-600">
+                    <span class="w-5 h-5 rounded-full bg-green-50 flex items-center justify-center text-green-600 text-xs font-bold shrink-0">{k.ikoni}</span>
+                    {k.teksti}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Tuotekuvat karuselli -->
+            <TuoteKuvat kuvat={tuoteKuvat} />
+
+            <!-- Yhteystiedot pikana -->
+            <div class="border border-gray-100 rounded-2xl p-5 bg-white">
+              <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Ota yhteyttä</p>
+              <a href="mailto:info@security.fi" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-violet-600 transition-colors mb-3">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                </svg>
+                info@security.fi
+              </a>
+              <a href="tel:+358401234567" class="flex items-center gap-2.5 text-sm text-slate-600 hover:text-violet-600 transition-colors">
+                <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                </svg>
+                040 123 4567
+              </a>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>

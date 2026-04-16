@@ -1,0 +1,40 @@
+---
+interface Props { slug: string; h1: string; light?: boolean; }
+const { slug, h1, light = false } = Astro.props;
+
+const osat = slug.split('/').filter(Boolean);
+function osastaOtsikko(osa: string) {
+  return osa.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+type Item = { nimi: string; href: string };
+const polku: Item[] = [{ nimi: 'Etusivu', href: '/' }];
+for (let i = 0; i < osat.length - 1; i++) {
+  polku.push({ nimi: osastaOtsikko(osat[i]), href: '/' + osat.slice(0, i + 1).join('/') + '/' });
+}
+polku.push({ nimi: h1, href: '/' + slug + '/' });
+
+const schema = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: polku.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nimi, item: 'https://securityfi.fi' + p.href })),
+};
+---
+
+<nav aria-label="Sivupolku" class="mb-6">
+  <ol class:list={["flex flex-wrap items-center gap-1.5 text-xs", light ? "text-white/70" : "text-slate-400"]}>
+    {polku.map((item, i) => (
+      <li class="flex items-center gap-1.5">
+        {i < polku.length - 1 ? (
+          <>
+            <a href={item.href} class:list={["transition-colors", light ? "hover:text-white" : "hover:text-violet-600"]}>{item.nimi}</a>
+            <svg class:list={["w-3 h-3 shrink-0", light ? "text-white/40" : "text-slate-300"]} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </>
+        ) : (
+          <span class:list={[light ? "text-white/90" : "text-slate-500"]} aria-current="page">{item.nimi}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

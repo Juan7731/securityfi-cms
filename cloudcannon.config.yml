@@ -1,0 +1,948 @@
+# CloudCannon CMS Configuration — SecurityFi
+# Astro 6 + Tailwind CSS 4 + content collections
+
+# ---------------------------------------------------------------------------
+# Polkumääritykset — kuvat
+# ---------------------------------------------------------------------------
+paths:
+  static: public
+  uploads: public/images
+
+# ---------------------------------------------------------------------------
+# Data-tiedostot — muokattavat YAML-datat
+# ---------------------------------------------------------------------------
+data_config:
+  etusivu:
+    path: src/data/etusivu.yaml
+  navigaatio:
+    path: src/data/navigaatio.yaml
+  footer:
+    path: src/data/footer.yaml
+  sivusto:
+    path: src/data/sivusto.yaml
+
+# ---------------------------------------------------------------------------
+# Markdown-moottori
+# ---------------------------------------------------------------------------
+markdown:
+  engine: commonmark
+  options:
+    table: false
+    breaks: false
+
+# ---------------------------------------------------------------------------
+# Rich text -editorin työkalupalkki sisältökentille
+# ---------------------------------------------------------------------------
+_editables:
+  content:
+    bold: true
+    italic: true
+    bulletedlist: true
+    numberedlist: true
+    link: true
+    removeformat: true
+    format: p h2 h3 h4
+
+# ---------------------------------------------------------------------------
+# Globaalit kenttämääritykset
+# ---------------------------------------------------------------------------
+_inputs:
+  title:
+    type: text
+    label: Sivuotsikko (title)
+    comment: Sivun nimi sisäisesti
+
+  metaTitle:
+    type: text
+    label: Meta title
+    comment: SEO-otsikko, max 60 merkkiä. Näkyy hakutuloksissa.
+    options:
+      max_length: 60
+
+  metaDescription:
+    type: textarea
+    label: Meta description
+    comment: SEO-kuvaus, max 160 merkkiä. Uniikki jokaiselle sivulle.
+    options:
+      max_length: 160
+
+  h1:
+    type: text
+    label: H1-otsikko
+    comment: Sivun näkyvä pääotsikko. Eri kuin meta title.
+
+  slug:
+    type: text
+    label: URL-polku (slug)
+    comment: "Esim. kameravalvonta/yritykselle — ilman kauttaviivoja. Älä muuta julkaistulla sivulla."
+
+  silo:
+    type: select
+    label: Siilo
+    comment: Sivu kuuluu tähän siiloon.
+    options:
+      values: _select_data.siilot
+
+  miniSilo:
+    type: text
+    label: Mini-siilo
+    comment: Valinnainen. Ryhmittelee sivut siilon sisällä.
+
+  jarjestys:
+    type: number
+    label: Järjestysnumero
+    comment: Sivun järjestys siilon sisällä. Pienempi = korkeammalle.
+
+  aiVastaus:
+    type: textarea
+    label: AI-vastausblokki
+    comment: GEO-yhteensopiva tiivistelmä sivun ydinkysymykseen. Violetti blokki sivun alussa.
+
+  aiVastausOtsikko:
+    type: text
+    label: AI-vastauksen otsikko
+    comment: Valinnainen. Oletus on "Tiivistelmä".
+
+  ctaOtsikko:
+    type: text
+    label: CTA-otsikko
+
+  ctaTeksti:
+    type: textarea
+    label: CTA-teksti
+
+  ctaPainike:
+    type: text
+    label: CTA-painikkeen teksti
+    comment: "Esim. Pyydä kartoitus"
+
+  ctaHref:
+    type: text
+    label: CTA-linkki
+    comment: Valinnainen. Oletus on /ota-yhteytta/
+
+  faqOtsikko:
+    type: text
+    label: FAQ-osion otsikko
+    comment: Valinnainen. Oletus on "Usein kysytyt kysymykset".
+
+  heroKuva:
+    type: image
+    label: Hero-kuva
+    comment: Näytetään H1-otsikon yläpuolella. Käytä sivulle sopivaa kuvaa.
+
+  heroKuvaAlt:
+    type: text
+    label: Hero-kuvan alt-teksti
+    comment: Kuvaava teksti hakukonetta ja saavutettavuutta varten.
+
+  julkaisupvm:
+    type: date
+    label: Julkaisupäivämäärä
+    comment: "Valinnainen. Muoto: YYYY-MM-DD. Käytetään Article-schemassa."
+
+  paivitettyPvm:
+    type: date
+    label: Päivityspäivämäärä
+    comment: "Valinnainen. Muoto: YYYY-MM-DD. Päivitä aina kun sisältöä muutetaan."
+
+  ogKuva:
+    type: object
+    label: OG-kuva (sosiaalinen media)
+    comment: Valinnainen. Jos tyhjä, käytetään sivuston oletuskuvaa.
+    options:
+      preview:
+        icon: image
+
+  ogKuva.src:
+    type: image
+    label: Kuvatiedosto
+    comment: "Suositeltu koko: 1200 × 630 px"
+
+  ogKuva.alt:
+    type: text
+    label: Alt-teksti
+
+  ogKuva.title:
+    type: text
+    label: Title-attribuutti
+    comment: Valinnainen.
+
+  sisaisetLinkit:
+    type: array
+    label: Sisäiset linkit (Lue myös)
+    comment: "Slugit ilman / alussa — esim. kameravalvonta/yritykselle"
+    options:
+      structures: _structures.sisaisetLinkit
+
+  sisaisetLinkit[*]:
+    type: text
+    label: Slug
+
+  faq:
+    type: array
+    label: FAQ-kysymykset
+    comment: Kysymys–vastaus-parit FAQ-osioon.
+    options:
+      structures: _structures.faq
+
+  faq[*]:
+    options:
+      preview:
+        text:
+          - key: kysymys
+          - Kysymys
+        icon: help
+
+  content:
+    type: markdown
+    label: Sisältö
+    options:
+      bold: true
+      italic: true
+      bulletedlist: true
+      numberedlist: true
+      link: true
+      heading: true
+
+  # ── etusivu.yaml -kentät ──
+
+  hero:
+    type: object
+    label: Hero-osio
+    options:
+      preview:
+        icon: home
+
+  hero.badge:
+    type: text
+    label: Badge-teksti
+
+  hero.h1Rivi1:
+    type: text
+    label: H1 rivi 1
+
+  hero.h1Rivi2:
+    type: text
+    label: H1 rivi 2
+
+  hero.h1Korostus:
+    type: text
+    label: H1 korostus (violetti)
+
+  hero.kuvaus:
+    type: textarea
+    label: Hero-kuvaus
+
+  hero.ctaPrimary:
+    type: object
+    label: Ensisijainen CTA-painike
+    options:
+      preview:
+        icon: ads_click
+
+  hero.ctaPrimary.teksti:
+    type: text
+    label: Painikkeen teksti
+
+  hero.ctaPrimary.href:
+    type: text
+    label: Linkki
+
+  hero.ctaSecondary:
+    type: object
+    label: Toissijainen CTA-painike
+    options:
+      preview:
+        icon: ads_click
+
+  hero.ctaSecondary.teksti:
+    type: text
+    label: Painikkeen teksti
+
+  hero.ctaSecondary.href:
+    type: text
+    label: Linkki
+
+  hero.luottamus:
+    type: array
+    label: Luottamusindikaattorit
+    comment: "Esim. GDPR-yhteensopiva, 24/7 tuki"
+
+  hero.luottamus[*]:
+    type: text
+    label: Teksti
+
+  hero.kuva:
+    type: object
+    label: Hero-kuva
+    options:
+      preview:
+        icon: image
+
+  hero.kuva.src:
+    type: image
+    label: Kuvatiedosto
+
+  hero.kuva.alt:
+    type: text
+    label: Alt-teksti
+
+  hero.floatingBadge:
+    type: object
+    label: Floating badge (hero)
+
+  hero.floatingBadge.ikoni:
+    type: text
+    label: Ikoni (emoji)
+
+  hero.floatingBadge.otsikko:
+    type: text
+    label: Otsikko
+
+  hero.floatingBadge.teksti:
+    type: text
+    label: Teksti
+
+  tiivistelma:
+    type: textarea
+    label: Tiivistelmä (etusivu AI-vastausblokki)
+
+  # Stats
+  stats:
+    type: array
+    label: Tilastot
+    options:
+      structures: _structures.stats
+
+  stats[*]:
+    options:
+      preview:
+        text:
+          - key: numero
+          - Tilasto
+        icon: bar_chart
+
+  # Ominaisuudet
+  ominaisuudetOtsikko:
+    type: text
+    label: Ominaisuudet-otsikko
+
+  ominaisuudetKuvaus:
+    type: textarea
+    label: Ominaisuudet-kuvaus
+
+  ominaisuudet:
+    type: array
+    label: Ominaisuudet (3 korttia)
+    options:
+      structures: _structures.ominaisuudet
+
+  ominaisuudet[*]:
+    options:
+      preview:
+        text:
+          - key: otsikko
+          - Ominaisuus
+        icon: star
+
+  # Toimialat-osio
+  toimialatOtsikko:
+    type: text
+    label: Toimialat-otsikko
+
+  toimialatKuvaus:
+    type: textarea
+    label: Toimialat-kuvaus
+
+  toimialatLinkki:
+    type: object
+    label: Toimialat-linkki
+
+  toimialatLinkki.teksti:
+    type: text
+    label: Linkin teksti
+
+  toimialatLinkki.href:
+    type: text
+    label: Linkki
+
+  toimialatKuva:
+    type: object
+    label: Toimialat-kuva
+
+  toimialatKuva.src:
+    type: image
+    label: Kuva
+
+  toimialatKuva.alt:
+    type: text
+    label: Alt-teksti
+
+  toimialatFloating:
+    type: object
+    label: Floating-kortti (toimialat)
+
+  toimialatFloating.teksti:
+    type: text
+    label: Teksti
+
+  toimialatFloating.numero:
+    type: text
+    label: Numero
+
+  toimialat:
+    type: array
+    label: Toimialat (tagit)
+    options:
+      structures: _structures.linkki
+
+  # Teknologia-osio
+  teknologiaOtsikko:
+    type: text
+    label: Teknologia-otsikko
+
+  teknologiaKuvaus:
+    type: textarea
+    label: Teknologia-kuvaus
+
+  teknologiaLinkki:
+    type: object
+    label: Teknologia-linkki
+
+  teknologiaLinkki.teksti:
+    type: text
+    label: Linkin teksti
+
+  teknologiaLinkki.href:
+    type: text
+    label: Linkki
+
+  teknologiaKuva:
+    type: object
+    label: Teknologia-kuva
+
+  teknologiaKuva.src:
+    type: image
+    label: Kuva
+
+  teknologiaKuva.alt:
+    type: text
+    label: Alt-teksti
+
+  teknologiaFloating:
+    type: object
+    label: Floating-kortti (teknologia)
+
+  teknologiaFloating.teksti1:
+    type: text
+    label: Teksti 1
+
+  teknologiaFloating.numero:
+    type: text
+    label: Numero
+
+  teknologiaFloating.teksti2:
+    type: text
+    label: Teksti 2
+
+  teknologiaLista:
+    type: array
+    label: Teknologia-lista
+    comment: Checkmark-listauksen kohdat
+
+  teknologiaLista[*]:
+    type: text
+    label: Kohta
+
+  # GDPR-osio
+  gdprOtsikko:
+    type: text
+    label: GDPR-otsikko
+
+  gdprKuvaus:
+    type: textarea
+    label: GDPR-kuvaus
+
+  gdprLinkki:
+    type: object
+    label: GDPR-linkki
+
+  gdprLinkki.teksti:
+    type: text
+    label: Linkin teksti
+
+  gdprLinkki.href:
+    type: text
+    label: Linkki
+
+  gdprKuva:
+    type: object
+    label: GDPR-kuva
+
+  gdprKuva.src:
+    type: image
+    label: Kuva
+
+  gdprKuva.alt:
+    type: text
+    label: Alt-teksti
+
+  gdprLista:
+    type: array
+    label: GDPR-lista
+    comment: Checkmark-listauksen kohdat
+
+  gdprLista[*]:
+    type: text
+    label: Kohta
+
+  # Asiakaspalautteet
+  asiakaspalauteOtsikko:
+    type: text
+    label: Asiakaspalautteet-otsikko
+
+  asiakaspalauteKuvaus:
+    type: textarea
+    label: Asiakaspalautteet-kuvaus
+
+  asiakaspalautteet:
+    type: array
+    label: Asiakaspalautteet
+    options:
+      structures: _structures.asiakaspalaute
+
+  asiakaspalautteet[*]:
+    options:
+      preview:
+        text:
+          - key: nimi
+          - Asiakas
+        icon: person
+
+  # Siilot
+  siilot:
+    type: array
+    label: Palvelusiilot (korttiruudukko)
+    options:
+      structures: _structures.siilot
+
+  siilot[*]:
+    options:
+      preview:
+        text:
+          - key: title
+          - Siilo
+        icon: grid_view
+
+  palvelualueetOtsikko:
+    type: text
+    label: Palvelualueet-otsikko
+
+  palvelualueetKuvaus:
+    type: textarea
+    label: Palvelualueet-alaotsikko
+
+  ctaEtusivu:
+    type: object
+    label: CTA (etusivu)
+    options:
+      preview:
+        icon: campaign
+
+  ctaEtusivu.otsikko:
+    type: text
+    label: CTA-otsikko
+
+  ctaEtusivu.teksti:
+    type: textarea
+    label: CTA-teksti
+
+  ctaEtusivu.painike:
+    type: text
+    label: CTA-painikkeen teksti
+
+  ctaEtusivu.href:
+    type: text
+    label: CTA-linkki
+
+  # ── navigaatio.yaml -kentät ──
+
+  menuItems:
+    type: array
+    label: Päävalikko
+    options:
+      structures: _structures.menuItem
+
+  menuItems[*]:
+    options:
+      preview:
+        text:
+          - key: label
+          - Valikkoitem
+        icon: menu
+
+  menuItems[*].children:
+    type: array
+    label: Alavalikko
+    options:
+      structures: _structures.linkki
+
+  # ── footer.yaml -kentät ──
+
+  kuvaus:
+    type: textarea
+    label: Footer-kuvaus
+
+  sahkoposti:
+    type: email
+    label: Sähköposti
+
+  puhelin:
+    type: text
+    label: Puhelinnumero (näkyvä)
+
+  puhelinHref:
+    type: text
+    label: Puhelinnumero (linkki)
+    comment: "Muoto: tel:+358401234567"
+
+  kopiointiTeksti:
+    type: text
+    label: Copyright-teksti
+
+  sosiaalinen:
+    type: array
+    label: Sosiaalinen media
+
+  sosiaalinen[*]:
+    options:
+      preview:
+        text:
+          - key: nimi
+          - SoMe
+        icon: share
+
+  sosiaalinen[*].nimi:
+    type: text
+    label: Palvelun nimi
+    comment: "LinkedIn tai Facebook"
+
+  sosiaalinen[*].href:
+    type: url
+    label: Profiilin URL
+
+  alapalkinLinkit:
+    type: array
+    label: Alapalkin linkit
+    options:
+      structures: _structures.linkki
+
+  sarakkeet:
+    type: array
+    label: Footer-sarakkeet
+
+  sarakkeet[*]:
+    options:
+      preview:
+        text:
+          - key: otsikko
+          - Sarake
+        icon: view_column
+
+  sarakkeet[*].otsikko:
+    type: text
+    label: Sarakkeen otsikko
+
+  sarakkeet[*].linkit:
+    type: array
+    label: Linkit
+    options:
+      structures: _structures.linkki
+
+  # ── sivusto.yaml -kentät ──
+
+  nimi:
+    type: text
+    label: Sivuston nimi
+
+  baseUrl:
+    type: url
+    label: Sivuston URL
+    comment: "Ilman vinoviivaa lopussa. Esim. https://securityfi.fi"
+
+# ---------------------------------------------------------------------------
+# Rakenteet (array-itemit)
+# ---------------------------------------------------------------------------
+_structures:
+  faq:
+    values:
+      - value:
+          kysymys: ""
+          vastaus: ""
+        label: Kysymys & vastaus
+        icon: help
+        preview:
+          text:
+            - key: kysymys
+            - Uusi kysymys
+          icon: help
+
+  siilot:
+    values:
+      - value:
+          title: ""
+          desc: ""
+          href: ""
+          icon: ""
+        label: Siilo-kortti
+        icon: grid_view
+        preview:
+          text:
+            - key: title
+            - Uusi siilo
+          icon: grid_view
+
+  sisaisetLinkit:
+    values:
+      - value: ""
+        label: Linkki
+        icon: link
+
+  stats:
+    values:
+      - value:
+          numero: ""
+          kuvaus: ""
+        label: Tilasto
+        icon: bar_chart
+
+  ominaisuudet:
+    values:
+      - value:
+          ikoni: ""
+          otsikko: ""
+          teksti: ""
+        label: Ominaisuus
+        icon: star
+
+  linkki:
+    values:
+      - value:
+          label: ""
+          href: ""
+        label: Linkki
+        icon: link
+        preview:
+          text:
+            - key: label
+            - Uusi linkki
+          icon: link
+
+  menuItem:
+    values:
+      - value:
+          label: ""
+          href: ""
+          children: []
+        label: Valikkoitem
+        icon: menu
+        preview:
+          text:
+            - key: label
+            - Uusi valikkoitem
+          icon: menu
+
+  asiakaspalaute:
+    values:
+      - value:
+          teksti: ""
+          nimi: ""
+          titteli: ""
+        label: Asiakaspalaute
+        icon: person
+        preview:
+          text:
+            - key: nimi
+            - Uusi palaute
+          icon: person
+
+# ---------------------------------------------------------------------------
+# Select-data — siilojen nimet pudotusvalikkoon
+# ---------------------------------------------------------------------------
+_select_data:
+  siilot:
+    - value: "1"
+      label: "1 — Toimialat"
+    - value: "2"
+      label: "2 — Vaativat kohteet"
+    - value: "3"
+      label: "3 — Teknologia"
+    - value: "4"
+      label: "4 — GDPR ja laki"
+    - value: "5"
+      label: "5 — Paikkakunnat"
+    - value: "6"
+      label: "6 — Hinta ja palvelut"
+
+# ---------------------------------------------------------------------------
+# Kokoelmat — yksi per siilo
+# ---------------------------------------------------------------------------
+collections_config:
+
+  toimialat:
+    path: src/content/sivut/silo-1
+    glob:
+      - "**/*.md"
+    url: "/{slug}/"
+    icon: storefront
+    name: Toimialat
+    _enabled_editors:
+      - visual
+      - content
+      - data
+    sort:
+      key: jarjestys
+      order: asc
+    schemas:
+      default:
+        path: .cloudcannon/schemas/sivu-silo1.md
+        name: Toimialasivu
+    add_options:
+      - name: Uusi toimialasivu
+        schema: default
+        icon: add
+
+  vaativat:
+    path: src/content/sivut/silo-2
+    glob:
+      - "**/*.md"
+    url: "/{slug}/"
+    icon: factory
+    name: Vaativat kohteet
+    _enabled_editors:
+      - visual
+      - content
+      - data
+    sort:
+      key: jarjestys
+      order: asc
+    schemas:
+      default:
+        path: .cloudcannon/schemas/sivu-silo2.md
+        name: Vaativan kohteen sivu
+    add_options:
+      - name: Uusi sivu
+        schema: default
+        icon: add
+
+  teknologia:
+    path: src/content/sivut/silo-3
+    glob:
+      - "**/*.md"
+    url: "/{slug}/"
+    icon: memory
+    name: Teknologia
+    _enabled_editors:
+      - visual
+      - content
+      - data
+    sort:
+      key: jarjestys
+      order: asc
+    schemas:
+      default:
+        path: .cloudcannon/schemas/sivu-silo3.md
+        name: Teknologiasivu
+    add_options:
+      - name: Uusi teknologiasivu
+        schema: default
+        icon: add
+
+  gdpr:
+    path: src/content/sivut/silo-4
+    glob:
+      - "**/*.md"
+    url: "/{slug}/"
+    icon: policy
+    name: GDPR ja laki
+    _enabled_editors:
+      - visual
+      - content
+      - data
+    sort:
+      key: jarjestys
+      order: asc
+    schemas:
+      default:
+        path: .cloudcannon/schemas/sivu-silo4.md
+        name: GDPR-sivu
+    add_options:
+      - name: Uusi GDPR-sivu
+        schema: default
+        icon: add
+
+  paikkakunnat:
+    path: src/content/sivut/silo-5
+    glob:
+      - "**/*.md"
+    url: "/{slug}/"
+    icon: location_on
+    name: Paikkakunnat
+    _enabled_editors:
+      - visual
+      - content
+      - data
+    sort:
+      key: title
+      order: asc
+    schemas:
+      default:
+        path: .cloudcannon/schemas/sivu-silo5.md
+        name: Paikkakuntasivu
+    add_options:
+      - name: Uusi paikkakuntasivu
+        schema: default
+        icon: add
+
+  hinta:
+    path: src/content/sivut/silo-6
+    glob:
+      - "**/*.md"
+    url: "/{slug}/"
+    icon: payments
+    name: Hinta ja palvelut
+    _enabled_editors:
+      - visual
+      - content
+      - data
+    sort:
+      key: jarjestys
+      order: asc
+    schemas:
+      default:
+        path: .cloudcannon/schemas/sivu-silo6.md
+        name: Hintasivu
+    add_options:
+      - name: Uusi hintasivu
+        schema: default
+        icon: add
+
+# ---------------------------------------------------------------------------
+# Sivupalkin ryhmittely
+# ---------------------------------------------------------------------------
+collection_groups:
+  - heading: Etusivu & asetukset
+    collections:
+      - data.etusivu
+      - data.sivusto
+      - data.navigaatio
+      - data.footer
+  - heading: Sivustosisältö
+    collections:
+      - toimialat
+      - vaativat
+      - teknologia
+      - gdpr
+      - paikkakunnat
+      - hinta

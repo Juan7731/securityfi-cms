@@ -1,0 +1,91 @@
+---
+import { menuItems } from '@/data/navigaatio';
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+  <a href="/" class="shrink-0">
+    <img src="/logo-black.png" alt="Security" height="32" class="h-8 w-auto" />
+  </a>
+
+  <!-- Desktop -->
+  <ul class="hidden lg:flex items-center gap-0.5 text-sm font-medium">
+    {menuItems.map((item) => {
+      const active = item.href !== '/' && currentPath.startsWith(item.href);
+      return (
+        <li class="relative group">
+          <a
+            href={item.href}
+            class:list={[
+              'flex items-center gap-1 px-3.5 py-2 rounded-lg transition-all duration-150',
+              item.label === 'Ota yhteyttä'
+                ? 'bg-violet-600 text-white hover:bg-violet-700 ml-2 shadow-sm'
+                : active
+                ? 'text-violet-700 bg-violet-50'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50',
+            ]}
+          >
+            {item.label}
+            {item.children?.length > 0 && item.label !== 'Ota yhteyttä' && (
+              <svg class="w-3 h-3 opacity-40 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+              </svg>
+            )}
+          </a>
+          {item.children?.length > 0 && (
+            <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+              <ul class="bg-white border border-slate-100 rounded-xl shadow-xl shadow-slate-900/10 py-1.5">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href} class="block px-4 py-2.5 text-sm text-slate-600 hover:text-violet-700 hover:bg-violet-50/70 transition-colors rounded-lg mx-1">
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+
+  <!-- Mobile toggle -->
+  <button id="mob-btn" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors" aria-label="Valikko" aria-expanded="false">
+    <svg id="ico-open"  class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <svg id="ico-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mob-menu" class="hidden lg:hidden border-t border-slate-100 bg-white">
+  <ul class="max-w-6xl mx-auto px-5 py-3 space-y-0.5">
+    {menuItems.map((item) => (
+      <li>
+        <a href={item.href} class:list={['block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors', item.label === 'Ota yhteyttä' ? 'bg-violet-600 text-white mt-2' : 'text-slate-700 hover:bg-slate-50']}>
+          {item.label}
+        </a>
+        {item.children?.length > 0 && (
+          <ul class="ml-3 mt-0.5 space-y-0.5 border-l border-slate-100 pl-3">
+            {item.children.map((c) => (
+              <li><a href={c.href} class="block py-2 text-sm text-slate-500 hover:text-violet-700 transition-colors">{c.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const btn = document.getElementById('mob-btn')!;
+  const menu = document.getElementById('mob-menu')!;
+  const iOpen = document.getElementById('ico-open')!;
+  const iClose = document.getElementById('ico-close')!;
+  btn.addEventListener('click', () => {
+    const hidden = menu.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!hidden));
+    iOpen.classList.toggle('hidden', !hidden);
+    iClose.classList.toggle('hidden', hidden);
+  });
+</script>

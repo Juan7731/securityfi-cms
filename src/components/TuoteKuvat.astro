@@ -1,0 +1,32 @@
+---
+interface Props {
+  kuvat: Array<{ src: string; alt: string }>;
+  otsikko?: string;
+}
+
+const { kuvat, otsikko = 'Laitteet & ratkaisut' } = Astro.props;
+---
+
+{kuvat.length > 0 && (
+  <div class="mt-4 border border-gray-100 rounded-2xl bg-white overflow-hidden shadow-sm">
+    <div class="px-4 pt-4 pb-2">
+      <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">{otsikko}</p>
+    </div>
+    <div class="flex gap-3 overflow-x-auto pb-4 px-4 snap-x snap-mandatory scrollbar-thin">
+      {kuvat.map((kuva) => (
+        <div class="flex-shrink-0 w-28 snap-start group">
+          <div class="relative overflow-hidden rounded-xl aspect-square bg-slate-50 border border-gray-100 shadow-sm group-hover:shadow-md transition-shadow duration-200">
+            <img
+              src={kuva.src}
+              alt={kuva.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <p class="text-[10px] text-slate-500 text-center mt-1.5 leading-tight font-medium">{kuva.alt}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+)}

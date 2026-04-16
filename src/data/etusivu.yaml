@@ -1,0 +1,172 @@
+# ──────────────────────────────────────────────
+# Etusivun data — muokattavissa CloudCannonissa
+# ──────────────────────────────────────────────
+
+metaTitle: "SecurityFi – Kameravalvontaratkaisut yrityksille ja vaativiin kohteisiin"
+metaDescription: "SecurityFi suunnittelee ja toteuttaa kameravalvontaratkaisut yrityksille, toimialoille ja vaativiin kohteisiin. AI-analytiikka, pilvipalvelut ja GDPR-yhteensopivuus."
+
+# ── Hero ─────────────────────────────────────
+hero:
+  badge: "Kameravalvonta yrityksille"
+  h1Rivi1: "Kameravalvonta,"
+  h1Rivi2: "joka"
+  h1Korostus: "suojaa oikeasti"
+  kuvaus: "Suunnittelemme ja toteutamme kameravalvontaratkaisut, jotka vastaavat kohteen todellisiin riskeihin – eivät pelkkään ominaisuuslistaan."
+  ctaPrimary:
+    teksti: "Pyydä maksuton kartoitus"
+    href: "/ota-yhteytta/"
+  ctaSecondary:
+    teksti: "Katso hinnoittelu"
+    href: "/kameravalvonta/hinta/"
+  luottamus:
+    - "Ei sitovaa sopimusta"
+    - "GDPR-yhteensopiva"
+    - "24/7 tuki"
+  kuva:
+    src: "/images/sec-laitteet-puhelin-pc-kamera.webp"
+    alt: "Kameravalvontajärjestelmä mobiilisovelluksella"
+  floatingBadge:
+    ikoni: "📱"
+    otsikko: "Etäkäyttö"
+    teksti: "Missä tahansa, milloin tahansa"
+
+# ── Stats ────────────────────────────────────
+stats:
+  - numero: "200+"
+    kuvaus: "toteutettua kohdetta"
+  - numero: "15+"
+    kuvaus: "vuotta alalla"
+  - numero: "98 %"
+    kuvaus: "asiakastyytyväisyys"
+  - numero: "24/7"
+    kuvaus: "tekninen tuki"
+
+# ── Ominaisuudet (3 korttia) ─────────────────
+ominaisuudetOtsikko: "Miksi SecurityFi?"
+ominaisuudetKuvaus: "Emme myy kameroita – suunnittelemme ratkaisun, joka vastaa kohteesi todellisiin tarpeisiin."
+ominaisuudet:
+  - ikoni: "🎯"
+    otsikko: "Oikea sijoittelu"
+    teksti: "Kamerapaikat valitaan riskianalyysin ja kohteen geometrian perusteella – ei summamutikassa."
+  - ikoni: "☁️"
+    otsikko: "Pilvi & etäkäyttö"
+    teksti: "Hallitse kamerakuvaa puhelimella tai selaimella mistä tahansa. Automaattiset hälytykset."
+  - ikoni: "⚖️"
+    otsikko: "GDPR-valmis"
+    teksti: "Tietosuojakäytännöt, informointipohjat ja vaikutustenarvioinnit toimitusvarmuudella."
+
+# ── Toimialat-osio ───────────────────────────
+toimialatOtsikko: "Ratkaisu jokaiselle toimialalle ja kohteelle"
+toimialatKuvaus: "Kameravalvonnan tarpeet vaihtelevat myymälästä teollisuushalliin. Tunnemme jokaisen toimialan vaatimukset – riskipisteet, lakivelvoitteet ja käytännöt."
+toimialatLinkki:
+  teksti: "Katso kaikki toimialat"
+  href: "/kameravalvonta/"
+toimialatKuva:
+  src: "/images/kameravalvonta-yritys.jpg"
+  alt: "Kameravalvonta yritykselle"
+toimialatFloating:
+  teksti: "Asiakaskohteita"
+  numero: "200+"
+toimialat:
+  - label: "Myymälät"
+    href: "/kameravalvonta/myymaloihin/"
+  - label: "Ravintolat"
+    href: "/kameravalvonta/ravintoloihin/"
+  - label: "Apteekit"
+    href: "/kameravalvonta/apteekkeihin/"
+  - label: "Teollisuus"
+    href: "/kameravalvonta/teollisuuteen/"
+  - label: "Logistiikka"
+    href: "/kameravalvonta/logistiikka-ja-kuljetusala/"
+  - label: "Oppilaitokset"
+    href: "/kameravalvonta/oppilaitoksiin/"
+  - label: "Hoivakodit"
+    href: "/kameravalvonta/hoivakoteihin/"
+  - label: "Rakennustyömaat"
+    href: "/kameravalvonta/rakennustyomaalle/"
+
+# ── Teknologia-osio ──────────────────────────
+teknologiaOtsikko: "AI-analytiikka ja pilvipalvelut valmiina"
+teknologiaKuvaus: "Modernit kamerat tunnistavat ihmiset, ajoneuvot ja poikkeamat automaattisesti. Tallenteet pilvessä, etäkäyttö puhelimella, hälytykset reaaliajassa."
+teknologiaLinkki:
+  teksti: "Tutki teknologiaratkaisuja"
+  href: "/kameravalvonta/teknologia/"
+teknologiaKuva:
+  src: "/images/sec-laitteet-puhelin-pc.webp"
+  alt: "Etäkäyttö puhelimella"
+teknologiaFloating:
+  teksti1: "Tallennusaika"
+  numero: "30 vrk"
+  teksti2: "pilvessä turvassa"
+teknologiaLista:
+  - "AI-pohjainen ihmis- ja ajoneuvoanalyysi"
+  - "VSaaS – kamera palveluna ilman laitteiden omistamista"
+  - "Lämpökamerat vaativiin olosuhteisiin"
+  - "Integraatiot kulunvalvontaan ja hälytysjärjestelmiin"
+
+# ── GDPR-osio ────────────────────────────────
+gdprOtsikko: "GDPR-vaatimukset hoidetaan kerralla"
+gdprKuvaus: "Kameravalvonta on henkilötietojen käsittelyä. Toimitetaan tietosuojaseloste, informointikyltit ja vaikutustenarviointi – lainmukaisuus varmistettuna."
+gdprLinkki:
+  teksti: "Lue GDPR-oppaasta"
+  href: "/kameravalvonta/gdpr/"
+gdprKuva:
+  src: "/images/sec-gdpr.webp"
+  alt: "GDPR kameravalvonta tietosuoja"
+gdprLista:
+  - "Tietosuojaseloste ja vaikutustenarviointi (DPIA)"
+  - "Kamerasijaintien oikeellisuuden tarkistus"
+  - "Säilytysaikojen ja käyttöoikeuksien hallinta"
+  - "Rekisteröidyn oikeudet ja tietopyyntöprosessi"
+
+# ── Asiakaspalautteet ────────────────────────
+asiakaspalauteOtsikko: "Mitä asiakkaamme kertovat"
+asiakaspalauteKuvaus: "Yli 200 toteutettua kohdetta – tässä muutama kokemus"
+asiakaspalautteet:
+  - teksti: "Asennus sujui nopeasti ja etäkäyttö puhelimella toimii moitteettomasti. Paras investointi, jonka olemme tehneet turvallisuuteen."
+    nimi: "Markku Leinonen"
+    titteli: "Toimitusjohtaja, Leinonen Logistics Oy"
+  - teksti: "Apteekillamme oli pitkään tarve luotettavalle valvontajärjestelmälle. SecurityFi toimitti juuri oikean ratkaisun – GDPR-asiat hoidettiin kerralla kuntoon."
+    nimi: "Tiina Mäkinen"
+    titteli: "Apteekkari, Mäkisen Apteekki"
+  - teksti: "Teollisuushallimme valvonta oli aiemmin puutteellista. Nyt meillä on täysi näkyvyys tuotantoalueelle ja varastoon."
+    nimi: "Jari Virtanen"
+    titteli: "Tuotantopäällikkö, Virtanen Industries Oy"
+
+# ── Siilot (korttiruudukko) ──────────────────
+tiivistelma: "SecurityFi tarjoaa kameravalvontaratkaisut, jotka yhdistävät oikean sijoittelun, sopivan tallennusmallin, hallitun etäkäytön ja tietosuojan. Palvelemme yrityksiä, toimialakohtaisia kohteita ja vaativia ympäristöjä Turussa, Helsingissä, Tampereella ja koko Suomessa."
+siilot:
+  - title: "Toimialat"
+    desc: "Kameravalvonta yrityksille, myymälöille, ravintoloille, apteekeille, oppilaitoksille, maatiloille ja hoivakodeille."
+    href: "/kameravalvonta/"
+    icon: "🏢"
+  - title: "Vaativat kohteet"
+    desc: "Teollisuus, logistiikka, satamat, kriittinen infrastruktuuri, ulkotilat ja miehittämättömät kohteet."
+    href: "/kameravalvonta/vaativat-ymparistot/"
+    icon: "🏭"
+  - title: "Teknologia"
+    desc: "AI-analytiikka, VSaaS, pilvipalvelut, lämpökamerat, videoanalytiikka ja integraatiot."
+    href: "/kameravalvonta/teknologia/"
+    icon: "⚙️"
+  - title: "GDPR ja laki"
+    desc: "Tietosuoja, laillisuus, vaikutustenarviointi, informointi ja rekisteröidyn oikeudet."
+    href: "/kameravalvonta/gdpr/"
+    icon: "⚖️"
+  - title: "Hinta"
+    desc: "Hinnoittelu, leasing, huolto, elinkaaripalvelu ja kustannusten optimointi."
+    href: "/kameravalvonta/hinta/"
+    icon: "💰"
+  - title: "Alueelliset palvelut"
+    desc: "Kameravalvonta Turussa, Helsingissä, Tampereella ja Varsinais-Suomessa."
+    href: "/kameravalvonta/turku/"
+    icon: "📍"
+
+palvelualueetOtsikko: "Palvelualueet"
+palvelualueetKuvaus: "Kattavat kameravalvontaratkaisut kaikille toimialoille ja kohteille."
+
+# ── CTA (etusivu) ────────────────────────────
+ctaEtusivu:
+  otsikko: "Aloita maksuton kartoitus"
+  teksti: "Kerro kohteesi ja tarpeesi. Saat ehdotuksen kamerapaikoista, tallennusmallista ja toteutuksesta – ilman sitoumusta."
+  painike: "Pyydä kartoitus nyt"
+  href: "/ota-yhteytta/"

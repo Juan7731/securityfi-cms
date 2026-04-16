@@ -1,0 +1,9 @@
+{
+  "ssg": "astro",
+  "build": {
+    "nodeVersion": "22",
+    "build_command": "npm run build",
+    "install_command": "npm i",
+    "output_path": "dist"
+  }
+}

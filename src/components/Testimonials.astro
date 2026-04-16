@@ -1,0 +1,137 @@
+---
+const arviot = [
+  {
+    teksti: "Pasin Makkara ja Nakki Oy:ssä ennen hävisi nakit salaperäisesti – nyt kamerat näyttää tarkasti kuka niitä käsittelee ja miten… ja kuinka usein. Valvonta on niin hyvällä tasolla, että täällä ei enää heilutella mitään ilman että siitä jää tallenne. Sanotaan näin: nykyään kaikki tapahtuu avoimesti – myös ne vähän arveluttavammat 'työliikkeet'.",
+    nimi: "Pasi Virtanen",
+    titteli: "Toimitusjohtaja, Pasin Makkara ja Nakki Oy",
+    kuva: "/images/turva-asiantuntija.jpg",
+  },
+  {
+    teksti: "Olemme käyttäneet SecurityFin kameravalvontajärjestelmää jo kaksi vuotta. Asennus sujui nopeasti ja etäkäyttö puhelimella toimii moitteettomasti. Paras investointi, jonka olemme tehneet turvallisuuteen.",
+    nimi: "Markku Leinonen",
+    titteli: "Toimitusjohtaja, Leinonen Logistics Oy",
+    kuva: "/images/yritys-kuva.jpg",
+  },
+  {
+    teksti: "Apteekillamme oli pitkään tarve luotettavalle valvontajärjestelmälle. SecurityFi toimitti juuri oikean ratkaisun — kamerat kattavat myyntialueen, kassan ja taka-alueet, ja GDPR-asiat hoidettiin kerralla kuntoon.",
+    nimi: "Tiina Mäkinen",
+    titteli: "Apteekkari, Mäkisen Apteekki",
+    kuva: "/images/tila-sisatila.jpg",
+  },
+  {
+    teksti: "Teollisuushallimme valvonta oli aiemmin puutteellista. Nyt meillä on täysi näkyvyys tuotantoalueelle ja varastoon, hälytykset tulevat suoraan puhelimeen. Henkilöstömme kokee olonsa turvallisemmaksi.",
+    nimi: "Jari Virtanen",
+    titteli: "Tuotantopäällikkö, Virtanen Industries Oy",
+    kuva: "/images/tehdas-1.jpg",
+  },
+];
+---
+
+<section class="relative my-12 not-prose overflow-hidden rounded-2xl">
+  <!-- Taustakuva + overlay -->
+  <div class="absolute inset-0 -z-0">
+    <img
+      src="/images/kamera-naytto-2.jpg"
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-slate-900/88"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-violet-900/30 via-transparent to-slate-900/50"></div>
+  </div>
+
+  <div class="relative z-10 px-6 py-10 sm:px-10">
+    <div class="text-center mb-8">
+      <span class="inline-block bg-violet-500/20 border border-violet-400/30 text-violet-300 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+        Asiakaskokemukset
+      </span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-white leading-tight">
+        Mitä asiakkaamme kertovat
+      </h2>
+    </div>
+
+    <div class="relative select-none">
+      <!-- Slider-kehys -->
+      <div class="overflow-hidden rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm">
+        <div id="t-track" class="flex" style="will-change:transform;transition:transform .25s ease">
+          {arviot.map((a) => (
+            <div class="t-slide flex-shrink-0 w-full flex flex-col sm:flex-row gap-5 items-start p-6 sm:p-8">
+              <div class="relative shrink-0">
+                <img
+                  src={a.kuva}
+                  alt={a.nimi}
+                  width="112"
+                  height="112"
+                  class="w-20 h-20 sm:w-28 sm:h-28 rounded-xl object-cover ring-2 ring-violet-400/40"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-violet-500 rounded-full flex items-center justify-center">
+                  <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex flex-col gap-4 flex-1 min-w-0">
+                <blockquote class="text-slate-200 text-base sm:text-lg leading-relaxed font-medium">
+                  &ldquo;{a.teksti}&rdquo;
+                </blockquote>
+                <div>
+                  <p class="font-bold text-white text-sm">{a.nimi}</p>
+                  <p class="text-violet-300 text-xs mt-0.5">{a.titteli}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Nuolet + pisteet -->
+      <div class="flex items-center justify-center gap-4 mt-5">
+        <button id="t-prev" aria-label="Edellinen" class="w-9 h-9 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-slate-300 hover:text-violet-300 hover:border-violet-400/50 transition-colors text-xl leading-none">‹</button>
+        <div class="flex gap-2">
+          {arviot.map((_, i) => (
+            <button
+              class="t-dot w-2 h-2 rounded-full transition-colors"
+              style={i === 0 ? "background:#7c3aed" : "background:rgba(255,255,255,0.25)"}
+              data-i={i}
+              aria-label={`Arvio ${i + 1}`}
+            />
+          ))}
+        </div>
+        <button id="t-next" aria-label="Seuraava" class="w-9 h-9 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-slate-300 hover:text-violet-300 hover:border-violet-400/50 transition-colors text-xl leading-none">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const track = document.getElementById('t-track') as HTMLElement;
+  const dots  = document.querySelectorAll<HTMLElement>('.t-dot');
+  const total = dots.length;
+  let cur = 0;
+  let timer: ReturnType<typeof setInterval>;
+
+  function go(n: number) {
+    cur = (n + total) % total;
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d, i) => {
+      d.style.background = i === cur ? '#7c3aed' : 'rgba(255,255,255,0.25)';
+    });
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => go(cur + 1), 6000);
+  }
+
+  document.getElementById('t-prev')!.addEventListener('click', () => { go(cur - 1); startTimer(); });
+  document.getElementById('t-next')!.addEventListener('click', () => { go(cur + 1); startTimer(); });
+  dots.forEach(d => d.addEventListener('click', () => { go(Number(d.dataset.i)); startTimer(); }));
+
+  startTimer();
+}
+</script>

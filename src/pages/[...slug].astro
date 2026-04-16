@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import SivuLayout from '@/layouts/SivuLayout.astro';
+
+export async function getStaticPaths() {
+  const sivut = await getCollection('sivut');
+  return sivut.map((sivu) => ({
+    params: { slug: sivu.data.slug },
+    props: { sivu },
+  }));
+}
+
+const { sivu } = Astro.props;
+const { Content } = await render(sivu);
+---
+
+<SivuLayout
+  title={sivu.data.title}
+  metaTitle={sivu.data.metaTitle}
+  metaDescription={sivu.data.metaDescription}
+  h1={sivu.data.h1}
+  slug={sivu.data.slug}
+  silo={sivu.data.silo}
+  aiVastaus={sivu.data.aiVastaus}
+  aiVastausOtsikko={sivu.data.aiVastausOtsikko}
+  ctaOtsikko={sivu.data.ctaOtsikko}
+  ctaTeksti={sivu.data.ctaTeksti}
+  ctaPainike={sivu.data.ctaPainike}
+  ctaHref={sivu.data.ctaHref}
+  faqOtsikko={sivu.data.faqOtsikko}
+  heroKuva={sivu.data.heroKuva}
+  heroKuvaAlt={sivu.data.heroKuvaAlt}
+  julkaisupvm={sivu.data.julkaisupvm}
+  paivitettyPvm={sivu.data.paivitettyPvm}
+  ogKuva={sivu.data.ogKuva}
+  sisaisetLinkit={sivu.data.sisaisetLinkit}
+  faq={sivu.data.faq}
+>
+  <Content />
+</SivuLayout>

@@ -1,0 +1,17 @@
+---
+interface Props { vastaus: string; otsikko?: string; }
+const { vastaus = '', otsikko = 'Tiivistelmä' } = Astro.props ?? {};
+---
+
+<aside class="relative my-8 rounded-2xl overflow-hidden bg-gradient-to-br from-violet-50 to-indigo-50 border border-violet-100" aria-label="AI-tiivistelmä">
+  <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-violet-500 to-indigo-500 rounded-l-2xl"></div>
+  <div class="px-6 py-5 pl-8">
+    <div class="flex items-center gap-2 mb-2.5">
+      <svg class="w-4 h-4 text-violet-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      <span class="text-xs font-bold text-violet-600 uppercase tracking-widest">{otsikko}</span>
+    </div>
+    <p class="text-slate-700 leading-relaxed text-[0.9375rem]">{vastaus}</p>
+  </div>
+</aside>

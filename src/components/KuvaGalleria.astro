@@ -1,0 +1,34 @@
+---
+interface Props {
+  images: Array<{ src: string; alt: string }>;
+  otsikko?: string;
+}
+
+const { images, otsikko } = Astro.props;
+const naytettavat = images.slice(0, 6);
+---
+
+{naytettavat.length > 0 && (
+  <section class="my-12 not-prose">
+    {otsikko && (
+      <h2 class="text-xl font-bold text-slate-800 mb-5">{otsikko}</h2>
+    )}
+    <div class={`grid gap-3 ${naytettavat.length <= 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'}`}>
+      {naytettavat.map((img, i) => (
+        <div class={`relative overflow-hidden rounded-xl group ${i === 0 && naytettavat.length >= 4 ? 'col-span-2 row-span-2' : ''}`}>
+          <img
+            src={img.src}
+            alt={img.alt}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover aspect-video group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+            <p class="text-white text-xs font-medium truncate">{img.alt}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
